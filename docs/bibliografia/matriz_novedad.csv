@@ -1,0 +1,11 @@
+categoria,elemento,referencia_base,estado_sm_cfhr
+A_Componente_Conocido,Pérdida de Huber y M-estimadores,Huber (1964); Huber & Ronchetti (2009),Adoptado con delta=1.35 (Fixed) o ajustado por TPE (HPO); no se reclama invención.
+A_Componente_Conocido,Regularización L2 (Ridge) y penalización por grupos,Hoerl & Kennard (1970); Owen (2007),Adoptado como matriz diagonal D_alpha diferenciando alpha_lin y alpha_meteo.
+A_Componente_Conocido,Optimización cuasi-Newton con cotas de caja L-BFGS-B,Byrd et al. (1995); Zhu et al. (1997),Adoptado vía scipy.optimize.minimize con gradiente analítico exacto.
+A_Componente_Conocido,Normalización por factor de capacidad y escala MAD,Yang et al. (2020); Rousseeuw & Croux (1993),Adoptado con factor físico 24000 * cap_MW_D y escala 1.4826 * MAD.
+B_Combinacion_Previa,Modelos lineales exportables en PV multi-planta,"Trigo-González et al. (2019, 2021)","Usa Performance Ratio y pérdida cuadrática estándar, sin Huber ni restricciones de signo ni L2 diferenciada."
+B_Combinacion_Previa,"Pronóstico solar en Colombia (7 plantas, resolución 10 min)","Pico, Ríos & Giraldo (2026)","Usa potencia simulada SAM+NSRDB y modelos LR/FFN/LSTM, sin generación medida XM ni CF robusto multihorizonte."
+B_Combinacion_Previa,CF-BRH (manuscrito previo del proyecto),Manuscrito previo (excluido de benchmarks),Combinaba BayesianRidge + HuberRegressor + contracción discreta; distinto estimador que SM-CFHR.
+C_Diferencia_SM_CFHR,Formulación paramétrica única en CF + MAD + Huber + L2 diferenciada + monotonía positiva + L-BFGS-B propio,src/adaptive_structured_huber.py,"Unifica robustez a colas en XM, invarianza de escala 39.6x, control de meteorología NWP degradable y signos físicos coherentes."
+D_Contribucion_Defendible,Contribución acotada al dominio fotovoltaico multi-planta y multi-horizonte,Protocolo WoS Q1-Q24 + Código v1.0.2,Formulación convexa interpretable O(np) en CF con implementación propia NumPy/SciPy y validación causal anidada en 28 escenarios.
+E_No_Verificada_Prohibida,Superioridad empírica universal o invención de Huber/L2/L-BFGS-B,Restricción R1/R3,PROHIBIDO afirmar invención de componentes clásicos ni superioridad empírica antes de integrar el OOF definitivo.
