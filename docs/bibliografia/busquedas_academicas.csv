@@ -1,0 +1,26 @@
+base_datos,archivo_export,registros_exportados,tamano_bytes,estado
+Web of Science Core Collection,wos_bienestar_fecundidad_savedrecs.txt,9,75650,EXPORT_EN_DISCO
+Web of Science Core Collection,wos_energia_pronostico_savedrecs.txt,930,6839099,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q10_transformaciones_preprocesamiento_predictores_FV.txt,312,2235149,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q11_exploratorio.txt,372,2617065,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q12_respuesta_fraccionaria_FV.txt,3,22336,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q13_monotonico_arboles_modelos_GAM_FV.txt,28,208327,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q14_cambio_covariables_FV.txt,4,25543,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q15_factor_capacidad_y_fisica_FV.txt,40,292941,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q16_credito_fraccionaria_monotono.txt,53,328960,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q17_hidrologia_suelos_arboles_modelos.txt,1000,8858156,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q19_nivel_adaptativo_kalman_FV.txt,22,170379,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q1_modelos_fv_variables_meteorologicas_orden_citas.txt,1000,7130355,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q20_MOS_EMOS_analogos_FV.txt,157,1213666,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q21_mixtos_jerarquicos_multiplanta_FV.txt,1,5988,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q22_combinacion_pronosticos_FV.txt,4,30096,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q23_cuantilica_mediana_FV.txt,27,192795,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q24_kalman_sesgo_NWP_hidrologia.txt,111,893063,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q2_modelos_colombia_planta.txt,39,243213,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q3_contexto_latinoamericano.txt,894,5699069,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q4_validacion_temporal_espacial_entre_plantas.txt,158,1018404,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q5_calidad_datos_generacion_FV.txt,50,308351,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q6_calidad_meteorologia_recurso_solar.txt,1000,6717124,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q8_metricas_pronostico_fotovoltaico.txt,50,342980,EXPORT_EN_DISCO
+Web of Science Core Collection,WoS_Q9_normalizacion_comparacion_entre_plantas.txt,116,727051,EXPORT_EN_DISCO
+Scopus / IEEE Xplore / Google Scholar,N/A,0,0,PENDIENTE_EXPORTACION_EN_DISCO

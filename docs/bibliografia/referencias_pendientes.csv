@@ -1,0 +1,43 @@
+clave_bibtex,titulo,doi,motivo
+atkeson1997locally,Locally Weighted Learning,10.1023/A:1006559212014,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+bacher2009online,Online Short-term Solar Power Forecasting,10.1016/j.solener.2009.05.016,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+bates1969combination,The Combination of Forecasts,10.1057/jors.1969.103,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+bates2015lme4,Fitting Linear Mixed-Effects Models Using {lme4},10.18637/jss.v067.i01,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+breiman1984cart,Classification and Regression Trees,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+breiman2001,Random Forests,10.1023/A:1010933404324,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+brown1959statistical,Statistical Forecasting for Inventory Control,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+cameron2015cluster,A Practitioner's Guide to Cluster-Robust Inference,10.3368/jhr.50.2.317,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+chen2016,{XGBoost}: A Scalable Tree Boosting System,10.1145/2939672.2939785,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+cleveland1979robust,Robust Locally Weighted Regression and Smoothing Scatterplots,10.1080/01621459.1979.10481038,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+cover1967nearest,Nearest Neighbor Pattern Classification,10.1109/TIT.1967.1053964,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+drucker1997svr,Support Vector Regression Machines,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+friedman2001gbm,Greedy Function Approximation: A Gradient Boosting Machine,10.1214/aos/1013203451,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+gem2026solar,Global Solar Power Tracker,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+giacomini2006tests,Tests of Conditional Predictive Ability,10.1111/j.1468-0262.2006.00718.x,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+glahn1972mos,The Use of Model Output Statistics ({MOS}) in Objective Weather Forecasting,10.1175/1520-0450(1972)011<1203:TUOMOS>2.0.CO;2,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+hansen2011mcs,The Model Confidence Set,10.3982/ECTA5771,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+harvey1989forecasting,"Forecasting, Structural Time Series Models and the {Kalman} Filter",,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+hoerl1970,Ridge Regression: Biased Estimation for Nonorthogonal Problems,10.1080/00401706.1970.10488634,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+hyndman2021fpp3,Forecasting: Principles and Practice,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+jensen2024solarqc,Data Quality Assessment and Control,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+kalman1960approach,A New Approach to Linear Filtering and Prediction Problems,10.1115/1.3662552,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+kaufman2012leakage,"Leakage in Data Mining: Formulation, Detection, and Avoidance",10.1145/2382577.2382579,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+koenker1978quantiles,Regression Quantiles,10.2307/1913643,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+laird1982random,Random-Effects Models for Longitudinal Data,10.2307/2529876,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+lehmann2023benchmark,Benchmark of Eight Commercial Solutions for Deterministic Intra-Day Solar Forecast,10.1051/epjpv/2023006,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+meinshausen2006,Quantile Regression Forests,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+mueller2016yield,"Yield Predictions for Photovoltaic Power Plants: Empirical Validation, Recent Advances and Remaining Uncertainties",10.1002/pip.2616,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+newey1987,"A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",10.2307/1913610,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+nist2003eda,"e-Handbook of Statistical Methods: Chapter 1, Exploratory Data Analysis",,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+openmeteoPreviousRuns,Previous Runs API,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+pipino2002quality,Data Quality Assessment,10.1145/505248.506010,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+politis1994stationary,The Stationary Bootstrap,10.1080/01621459.1994.10476870,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+purohit2018performance,Performance Assessment of Grid-Interactive Solar Photovoltaic Projects under India's National Solar Mission,10.1016/j.apenergy.2018.03.135,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+rasmussen2006gpml,Gaussian Processes for Machine Learning,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+roberts2017crossvalidation,"Cross-validation Strategies for Data with Temporal, Spatial, Hierarchical, or Phylogenetic Structure",10.1111/ecog.02881,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+tibshirani1996,Regression Shrinkage and Selection via the Lasso,10.1111/j.2517-6161.1996.tb02080.x,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+trigo2019hourly,Hourly {PV} Production Estimation by Means of an Exportable Multiple Linear Regression Model,10.1016/j.renene.2018.12.014,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+trigo2021models,Development and Comparison of {PV} Production Estimation Models for mc-Si Technologies in Chile and Spain,10.1016/j.jclepro.2020.125360,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+varma2006bias,Bias in Error Estimation When Using Cross-validation for Model Selection,10.1186/1471-2105-7-91,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+xm2026api,{API XM}: m{\'e}tricas de generaci{\'o}n real y capacidad efectiva neta del mercado de energ{\'i}a mayorista,,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
+yang2021postprocessing,Post-processing in Solar Forecasting: Ten Overarching Thinking Tools,10.1016/j.rser.2021.110735,Metadatos verificados por DOI/manuscrito previo; PDF local completo no descargado
