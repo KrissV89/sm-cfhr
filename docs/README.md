@@ -1,6 +1,6 @@
 # Estructura Documental del Repositorio SM-CFHR
 
-La documentación del proyecto se organiza explícitamente en tres niveles según su destinatario y finalidad:
+La documentación del proyecto se organiza en tres niveles según su destinatario y finalidad:
 
 ## Nivel A — Contenido científico publicable
 Documentos dirigidos a la comunidad científica externa; presentan el problema, formulación matemática, diseño experimental anti-fuga, resultados completos, discusión y limitaciones sin narración de desarrollo interno:
@@ -19,7 +19,7 @@ Guías operativas para instalación, importación de datos, ejecución de prueba
 - [`docs/reproducibilidad/CONDICIONES_COMPUTACIONALES_OOF.md`](reproducibilidad/CONDICIONES_COMPUTACIONALES_OOF.md): entorno computacional y telemetría de ejecución.
 
 ## Nivel C — Historial interno de desarrollo y auditorías
-Registros históricos, auditorías estadísticas intermedias, trazabilidad de revisiones y material auxiliar conservados por transparencia metodológica:
+Registros históricos, auditorías estadísticas intermedias, trazabilidad de revisiones y material auxiliar conservados como registro de trazabilidad:
 - [`docs/revisiones/`](revisiones/): informes de auditoría estadística, matriz conceptual/editorial y protocolos de trazabilidad.
 - [`docs/auditoria_entregable3/`](auditoria_entregable3/), [`docs/auditoria_preflight_final/`](auditoria_preflight_final/), [`docs/investigacion/`](investigacion/).
 - [`docs/paper_sm_cfhr/`](paper_sm_cfhr/) (`AUDITORIA_*`, `INFORME_*`, `MATRIZ_*`, `PROPUESTA_*`).
