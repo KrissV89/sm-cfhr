@@ -27,7 +27,7 @@ donde $\tilde{y}_k = (y_k - m_y)/\sigma_y$ emplea mediana y MAD en entrenamiento
 
 ## 3. Organización del repositorio
 
-La documentación se clasifica en tres niveles explícitos (véase [`docs/README.md`](docs/README.md)):
+La documentación se clasifica en tres niveles (véase [`docs/README.md`](docs/README.md)):
 - **Nivel A (Publicación científica):** [`docs/paper_sm_cfhr/`](docs/paper_sm_cfhr/) (`main.pdf`, `suplemento.pdf`, fuentes LaTeX y figuras vectoriales) y [`notebooks/actuales/evaluacion_cientifica_ashr_oof.ipynb`](notebooks/actuales/evaluacion_cientifica_ashr_oof.ipynb).
 - **Nivel B (Documentación técnica y reproducibilidad):** `README.md`, [`PROVENANCE.md`](PROVENANCE.md), [`src/sm_cfhr/README.md`](src/sm_cfhr/README.md), [`notebooks/actuales/README_REPRODUCCION_ASHR.md`](notebooks/actuales/README_REPRODUCCION_ASHR.md), [`data/README.md`](data/README.md) y [`docs/reproducibilidad/`](docs/reproducibilidad/).
 - **Nivel C (Historial interno y auditorías):** [`docs/revisiones/`](docs/revisiones/), [`docs/auditoria_entregable3/`](docs/auditoria_entregable3/), [`docs/auditoria_preflight_final/`](docs/auditoria_preflight_final/), [`docs/investigacion/`](docs/investigacion/), [`book/`](book/), [`dashboard/`](dashboard/) y [`archive/experimentos_no_autorizados_cf_benchmarks/`](archive/experimentos_no_autorizados_cf_benchmarks/) (aislado y excluido del estudio oficial).
