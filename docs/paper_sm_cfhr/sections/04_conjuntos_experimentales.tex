@@ -1,6 +1,6 @@
 \section{Construcción matemática de los conjuntos experimentales}\label{sec:conjuntos}
 
-Los $28$ escenarios evaluados corresponden a configuraciones experimentales derivadas sistemáticamente del mismo panel de $17$ centrales mediante combinaciones de horizonte, estrategia, disponibilidad meteorológica y régimen de generalización (Material Suplementario, Sección~S3, Tabla~S4), por lo que no constituyen $28$ conjuntos de datos independientes.
+Los $28$ escenarios evaluados corresponden a configuraciones experimentales derivadas del mismo panel de $17$ centrales mediante combinaciones de horizonte, estrategia, disponibilidad meteorológica y régimen de generalización (Material Suplementario, Sección~S3, Tabla~S4), por lo que no constituyen $28$ conjuntos de datos independientes.
 
 \subsection{Panel base, unidades físicas y filtración causal}
 
@@ -9,7 +9,7 @@ Sea $\mathcal{P} = \{1,\dots,M\}$ ($M=17$) el conjunto de centrales, cada una en
 E^{\max}_{i,s} := 24\,000\,C_{i,s} \quad (\text{kWh/día}).
 \label{eq:emax}
 \end{equation}
-Al cierre operativo de un origen $t \in \mathcal{T}_i$, el denominador causal vigente es $E^{\max}_{i,t}$, evitando anticipar ampliaciones posteriores $C_{i,t+h}$ ($h \ge 1$). La filtración causal $\mathcal{F}_{i,t} := \sigma(\{y_{i,s}, C_{i,s} : s \le t\},\; \{\mathbf{z}_{i,u \mid s} : s \le t,\; u > s\},\; \text{calendario})$ agrupa observaciones pasadas y pronósticos emitidos en $s \le t$ para $u > s$. En todo el manuscrito, «causal» designa estrictamente no anticipación temporal respecto a $\mathcal{F}_{i,t}$.
+Al cierre operativo de un origen $t \in \mathcal{T}_i$, el denominador causal vigente es $E^{\max}_{i,t}$, evitando anticipar ampliaciones posteriores $C_{i,t+h}$ ($h \ge 1$). La filtración causal $\mathcal{F}_{i,t} := \sigma(\{y_{i,s}, C_{i,s} : s \le t\},\; \{\mathbf{z}_{i,u \mid s} : s \le t,\; u > s\},\; \text{calendario})$ agrupa observaciones pasadas y pronósticos emitidos en $s \le t$ para $u > s$. En todo el manuscrito, «causal» designa únicamente no anticipación temporal respecto a $\mathcal{F}_{i,t}$.
 
 \subsection{Definición de objetivos y representación de entrada}
 
