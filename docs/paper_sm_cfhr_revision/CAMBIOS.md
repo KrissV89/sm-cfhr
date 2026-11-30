@@ -20,6 +20,7 @@ metodología (`PaperMethodologyExample.pdf`). **La carpeta original no se tocó.
 | `04_conjuntos_experimentales.tex` | Subsección **4.1 Formulación y notación** (tarea f: X→Y, pérdida, métrica) + **Tabla 1 de notación**; subsección final **4.5 Modelos de referencia y comparación justa**. | Guía 3.1, 3.2 y 3.5 (recuadro «Comparación justa»). |
 | `05_modelo_sm_cfhr.tex` | Párrafo de **qué es nuevo y qué se reutiliza**; subsección **5.4** con **Algoritmo 1** (ajuste y predicción), **complejidad**, **número de parámetros** (p+1 = 8 u 18) y semilla/entorno. | Guía 3.3 y 3.4. |
 | `07_protocolo_inferencia.tex` | Semilla global 2026 y hardware/versiones en el cuerpo (con puntero a S4); explicación de por qué **no hay media ± desviación estándar** y qué la sustituye; subsección propia **7.4 Diseño del estudio de ablación**. | Guía 3.4, 3.6 y 3.7. |
+| `10_conclusiones_disponibilidad.tex` | Frase de disponibilidad con el **dashboard definitivo**: <https://dashboard-sm-cfhr.vercel.app/>. | Enlace a los resultados interactivos. |
 | `08_resultados.tex` | Pie de la Fig. 4 con paneles (a)/(b) (el título salió de la figura). | Guía 3.9. |
 | `suplemento.tex` | `width=\linewidth` en las 4 figuras regeneradas; pie de la Fig. S6 con (a)/(b). | Guía 3.9. |
 

@@ -15,6 +15,7 @@ Hecho por Jesús con Claude Code. Ramas en GitHub: `docs/revision-estilo` (10 co
 - **Introducción** con problema explícito, estado del arte y vacíos, novedad y hoja de ruta.
 - **Metodología**: tipo de estudio, formulación con tabla de notación, baselines y comparación justa, Algoritmo 1 con complejidad, diseño de ablación.
 - **6 de 20 figuras** regeneradas según la guía (inglés, sin título interno, tamaño final). Se quitaron además menciones a **v3** y a «modo confirmatorio» que tenían dos figuras.
+- **Dashboard definitivo:** <https://dashboard-sm-cfhr.vercel.app/> (enlazado en el README raíz y en la sección de disponibilidad del paper).
 - **Revisión de AI slop** hecha: el paper estaba muy limpio y se corrigieron los pocos casos. Los notebooks se revisaron **sin tocarlos** (ver `CAMBIOS.md` §6).
 
 ## Lo que necesitamos de ti (por prioridad)

@@ -2,6 +2,8 @@
 
 > **Marco reproducible para pronóstico fotovoltaico diario ($D+1$) y subestacional ($7$--$28$ días) multi-planta y multi-horizonte, con validación cruzada causal anidada, formalización en Lean~4 y evaluación estadística reconciliada.**
 
+**Dashboard definitivo (resultados interactivos y presentación):** <https://dashboard-sm-cfhr.vercel.app/>
+
 ---
 
 ## 1. Descripción científica
