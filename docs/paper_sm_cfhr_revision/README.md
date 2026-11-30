@@ -1,3 +1,5 @@
+> **Aviso:** esta carpeta es una copia de trabajo de `docs/paper_sm_cfhr/` con la revisión según la guía del profesor. El resto de este README es el del paper oficial (26 páginas) y no refleja estos cambios (30 páginas). Empieza por [`LEEME.md`](LEEME.md).
+
 # Manuscrito Científico SM-CFHR (`docs/paper_sm_cfhr/`)
 
 Fuentes LaTeX, figuras vectoriales PDF y tablas del manuscrito principal (`main.tex` $\to$ `main.pdf`, 26 páginas) y del material suplementario (`suplemento.tex` $\to$ `suplemento.pdf`, 11 páginas).
