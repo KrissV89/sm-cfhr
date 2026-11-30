@@ -1,0 +1,100 @@
+\section{Construcción matemática de los conjuntos experimentales}\label{sec:conjuntos}
+
+Los $28$ escenarios evaluados corresponden a configuraciones experimentales derivadas del mismo panel de $17$ centrales mediante combinaciones de horizonte, estrategia, disponibilidad meteorológica y régimen de generalización (Material Suplementario, Sección~S3, Tabla~S4), por lo que no constituyen $28$ conjuntos de datos independientes.
+
+\subsection{Formulación del problema y notación}
+
+Para cada planta $i$, origen $t$ y horizonte $H$, se busca una función $f:\mathcal{X}\to\mathcal{Y}$ con $\mathcal{X}\subseteq\mathbb{R}^p$ y $\mathcal{Y}=[0,1]$ que asigne al vector de predictores $\mathbf{x}_{i,t+h \mid t}$ el factor de capacidad $c_{i,t+h \mid t}$ definido en \eqref{eq:cf_diario} y \eqref{eq:y_directo}; la energía física se reconstruye multiplicando por $24\,000\,C_{i,t}$ (Sección~\ref{sec:modelo}, \eqref{eq:pred_fisica}). El ajuste minimiza la pérdida de Huber regularizada \eqref{eq:objetivo_smcfhr} y el desempeño se mide con el error absoluto medio macro por planta \eqref{eq:mae_macro} (Sección~\ref{sec:inferencia}). La Tabla~\ref{tab:notacion} resume la notación empleada en todo el manuscrito.
+
+\begin{table}[!htbp]
+\caption{Notación principal. El símbolo $\mathbf{z}$ designa los pronósticos NWP en esta sección y las filas de la matriz estandarizada $Z$ en la Sección~\ref{sec:modelo}; el conjunto factible $\mathcal{C}$ no debe confundirse con la capacidad $C_{i,t}$.}\label{tab:notacion}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.6cm}p{8.4cm}@{}}
+\toprule
+Símbolo & Significado \\
+\midrule
+$i \in \{1,\dots,M\}$, $M=17$ & Central fotovoltaica; $g(i) \in \{1,\dots,G\}$, $G=7$, su zona espacial \\
+$t$, $h$, $H$ & Origen, paso de pronóstico y horizonte en días ($H \in \{1,7,14,21,28\}$) \\
+$y_{i,s}$, $C_{i,s}$ & Energía diaria ($\text{kWh/día}$) y capacidad efectiva neta ($\text{MW}$) \\
+$E^{\max}_{i,t} = 24\,000\,C_{i,t}$ & Cota energética diaria bajo operación nominal continua \\
+$c_{i,t+h \mid t}$, $c_{i,t}^{(H)}$ & Factor de capacidad objetivo diario y acumulado, truncado a $[0,1]$ \\
+$\mathrm{cf}_{30}$, $\mathrm{cf}_{7}$, $\mathrm{cf}_{1}$ & Niveles recientes causales normalizados por $E^{\max}_{i,t}$ \\
+$H_{\mathrm{dir}}$ & Pasos agregados por predicción ($1$ en $D+1$ y recursivo; $H$ en directo acumulado) \\
+$\mathbf{x} \in \mathbb{R}^p$, $p \in \{7,17\}$ & Vector de predictores sin ($7$) y con ($17$) meteorología \\
+$\mathcal{D}_{\mathrm{train}}$, $n$ & Conjunto de entrenamiento del pliegue y su tamaño \\
+$X$, $Z$ & Matriz de predictores y su versión imputada y estandarizada \\
+$m_y$, $\sigma_y$ & Mediana de la respuesta y escala robusta basada en MAD \\
+$b$, $\mathbf{w}$ & Intercepto y pesos del modelo lineal (sus $p+1$ parámetros) \\
+$\rho_\delta$, $\delta$ & Pérdida de Huber y su umbral \\
+$D_\alpha$, $\alpha_{\mathrm{lin}}$, $\alpha_{\mathrm{meteo}}$ & Penalización $L_2$ diagonal y sus dos niveles (dinámica/calendario y NWP) \\
+$\mathcal{M}_+$, $\mathcal{C}$ & Índices con signo no negativo y conjunto factible de pesos \\
+$B$ & Presupuesto de ensayos TPE ($0$ en Fixed, $25$ en HPO) \\
+$\mathrm{MAE}_{\mathrm{macro}}$, $\mathrm{MAE}_{\mathrm{CF,macro}}$ & Error absoluto medio macro por planta, en $\text{kWh}$ y adimensional \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Panel base, unidades físicas y filtración causal}
+
+Sea $\mathcal{P} = \{1,\dots,M\}$ ($M=17$) el conjunto de centrales, cada una en una zona espacial fija $g(i) \in \{1,\dots,G\}$ ($G=7$), y sea $\mathcal{T}_i$ el conjunto de días válidos de la planta $i$ entre el 1 de enero de 2024 y el 31 de octubre de 2026. Con energía diaria $y_{i,s} > 0$ ($\text{kWh/día}$) y capacidad efectiva neta $C_{i,s} > 0$ ($\text{MW}$), la cota energética diaria bajo operación nominal continua de $24\text{ h}$ es:
+\begin{equation}
+E^{\max}_{i,s} := 24\,000\,C_{i,s} \quad (\text{kWh/día}).
+\label{eq:emax}
+\end{equation}
+Al cierre operativo de un origen $t \in \mathcal{T}_i$, el denominador causal vigente es $E^{\max}_{i,t}$, evitando anticipar ampliaciones posteriores $C_{i,t+h}$ ($h \ge 1$). La filtración causal $\mathcal{F}_{i,t} := \sigma(\{y_{i,s}, C_{i,s} : s \le t\},\; \{\mathbf{z}_{i,u \mid s} : s \le t,\; u > s\},\; \text{calendario})$ agrupa observaciones pasadas y pronósticos emitidos en $s \le t$ para $u > s$. En todo el manuscrito, «causal» designa únicamente no anticipación temporal respecto a $\mathcal{F}_{i,t}$.
+
+\subsection{Definición de objetivos y representación de entrada}
+
+Para planta $i$, origen $t$ y horizonte $H \in \{1,7,14,21,28\}$ días, se distinguen dos objetivos:
+\begin{enumerate}
+    \item \textbf{Objetivo diario ($D+1$ con $H=1$ y recursivo con $H \in \{7,14,21,28\}$):} para cada paso $h \in \{1,\dots,H\}$, la respuesta física es $y_{i,t+h}$ ($H_{\mathrm{dir}} = 1$) y su factor de capacidad causal truncado es:
+    \begin{equation}
+    c_{i,t+h \mid t} := \clip\!\left(\frac{y_{i,t+h}}{24\,000\,C_{i,t}},\, 0,\, 1\right),
+    \qquad \clip(u,0,1) := \min\{\max\{u,0\},1\}.
+    \label{eq:cf_diario}
+    \end{equation}
+    \item \textbf{Objetivo acumulado (esquema directo con $H \in \{7,14,21,28\}$):} predice en un paso la energía acumulada sobre ventanas válidas $[t+1, t+H]$ ($H_{\mathrm{dir}} = H$):
+    \begin{equation}
+    Y_{i,t}^{(H)} := \sum_{h=1}^{H} y_{i,t+h},
+    \qquad
+    c_{i,t}^{(H)} := \clip\!\left(\frac{Y_{i,t}^{(H)}}{24\,000\,H\,C_{i,t}},\, 0,\, 1\right),
+    \label{eq:y_directo}
+    \end{equation}
+    dividiendo el error acumulado en $\text{kWh}$ por $H$ para expresarlo en $\text{kWh/día}$.
+\end{enumerate}
+
+A partir de las medias móviles causales de $30$ y $7$ días y del último registro válido hasta $t$ ($\bar{y}^{(30)}_{i,t}$, $\bar{y}^{(7)}_{i,t}$, $y^{\mathrm{ult}}_{i,t}$), se calculan los niveles recientes acotados:
+\begin{equation}
+\mathrm{cf}_{30}(i,t) := \clip\!\left(\frac{\bar{y}^{(30)}_{i,t}}{E^{\max}_{i,t}}, 0, 1\right),\quad
+\mathrm{cf}_{7}(i,t) := \clip\!\left(\frac{\bar{y}^{(7)}_{i,t}}{E^{\max}_{i,t}}, 0, 1\right),\quad
+\mathrm{cf}_{1}(i,t) := \clip\!\left(\frac{y^{\mathrm{ult}}_{i,t}}{E^{\max}_{i,t}}, 0, 1\right),
+\label{eq:cf_hist}
+\end{equation}
+con respaldos jerárquicos causales en los primeros días sin ventana completa (Material Suplementario, Sección~S3). Para la fecha objetivo $t+h$, el vector de predictores $\mathbf{x}_{i,t+h \mid t} \in \mathbb{R}^p$ incluye:
+\begin{itemize}
+    \item \textbf{Sin meteorología ($p = 7$):} cuatro armónicos anuales evaluados en $t+h$ ($\sin/\cos$ de mes y día del año) y tres términos de dinámica autorregresiva con amortiguamiento geométrico $\gamma_h := 0{,}85^{h-1}$:
+    \begin{equation}
+    x_5 = \mathrm{cf}_{30}(i,t),\quad
+    x_6 = \gamma_h \big(\mathrm{cf}_{7}(i,t) - \mathrm{cf}_{30}(i,t)\big),\quad
+    x_7 = \gamma_h \big(\mathrm{cf}_{1}(i,t) - \mathrm{cf}_{7}(i,t)\big).
+    \label{eq:features_din}
+    \end{equation}
+    \item \textbf{Con meteorología ($p = 17$):} añade las cinco variables pronosticadas $\mathbf{z}_{i,t+h \mid t}$ (irradiación horizontal, temperatura a $2\text{ m}$, nubosidad total, humedad relativa y viento a $10\text{ m}$) y cinco anomalías causales $\mathbf{a}_{i,t+h \mid t} = \mathbf{z}_{i,t+h \mid t} - \bar{\mathbf{z}}^{(30)}_{i,t}$ respecto a la media móvil de $30$ días de los pronósticos emitidos hasta $t$.
+\end{itemize}
+
+\subsection{Particiones externas, validación interna y actualización recursiva}
+
+Las $28$ configuraciones cruzan cuatro familias de tarea ($D+1$ con y sin clima en tres bloques trimestrales nov-2025 a jul-2026; recursivo sin clima; directo acumulado sin clima; y recursivo con GEFSv12, con orígenes no solapados tras $90$ días de calentamiento para $H \in \{7,14,21,28\}$) con dos regímenes de generalización:
+\begin{itemize}
+    \item \textbf{Régimen intraplanta (IP):} al evaluar la fecha u origen $t_0$ de la planta $i$, $\mathcal{D}_{\mathrm{train}}(i,t_0)$ usa únicamente observaciones de la misma planta $i$ cuyo periodo objetivo concluye en $t_0$ o antes.
+    \item \textbf{Régimen espaciotemporal (ET):} validación \textit{leave-one-group-out} sobre los $G=7$ conglomerados espaciales, entrenando con $\bigcup_{j : g(j) \ne g(i)} \mathcal{F}_{j,t_0}$. Este régimen \emph{no equivale a un escenario \textit{zero-shot} sin historial local}, pues la planta evaluada $i$ sí aporta su historial causal previo hasta $t_0$ ($\mathrm{cf}_{30}$, $\mathrm{cf}_7$, $\mathrm{cf}_1$ y $\bar{\mathbf{z}}^{(30)}_{i,t_0}$) para construir sus predictores al origen.
+\end{itemize}
+
+En \texttt{SM-CFHR-HPO}, la búsqueda interna ocurre dentro de $\mathcal{D}_{\mathrm{train}}$ mediante validación cruzada causal de $3$ particiones temporales (embargo de $30$ días en $D+1$; $t_{\mathrm{end}} \le t_{\mathrm{val}}$ en multihorizonte; exclusión espacial en ET). Para horizontes recursivos ($H \in \{7,14,21,28\}$), tanto la validación interna como la evaluación externa fijan $C_{i,t_0}$ y $\bar{\mathbf{z}}^{(30)}_{i,t_0}$ al origen e iteran paso a paso ($h=1,\dots,H$) desplazando el búfer histórico de $30$ días exclusivamente con las predicciones propias $\hat{y}_{i,t_0+h \mid t_0}$ (Material Suplementario, Sección~S3, Algoritmo~S1).
+
+\subsection{Modelos de referencia y comparación justa}
+
+Las $22$ referencias se agrupan en tres familias (inventario completo, con sus citas, en el Material Suplementario, Sección~S3, Tabla~S5): nueve estimadores de biblioteca (\texttt{XGBoost}, \texttt{Random Forest}, \texttt{Ridge}, \texttt{SVR}, \texttt{HistGradientBoosting}, \texttt{k-NN}, \texttt{Lasso}, \texttt{BayesianRidge} y \texttt{DecisionTree}), implementados con \texttt{scikit-learn} (versión $1{,}9{,}0$) y \texttt{xgboost} \revisar{confirmar y citar la versión de xgboost, que no figura en \texttt{requirements-lock.txt}}; doce adaptaciones residuales que modelan el residuo estandarizado respecto a un nivel reciente en $\text{kWh/día}$; y la media móvil causal de $30$ días (\texttt{MM30}). Los modelos se comparan sobre el mismo soporte común alineado de plantas, orígenes y fechas, en las mismas $28$ configuraciones y bajo los mismos regímenes ET e IP.
+
+El presupuesto de ajuste no es idéntico, y conviene explicitarlo. Las referencias con hiperparámetros reciben una rejilla de $4$ configuraciones, \texttt{SM-CFHR-Fixed} no realiza búsqueda ($B=0$; sus valores se fijaron tras inspeccionar el panel histórico, como advierte la Sección~\ref{sec:intro}) y \texttt{SM-CFHR-HPO} emplea $B=25$ ensayos TPE. Por tanto, la variante principal no se beneficia de una búsqueda mayor que la de las referencias. Además, las referencias operan en energía bruta ($\text{kWh}$) y SM-CFHR en factor de capacidad, de modo que la comparación es entre sistemas completos tal como fueron configurados y no entre algoritmos aislados; el efecto de la normalización solo se aísla en la ablación sobre $D+1$ (Sección~\ref{sec:resultados}).

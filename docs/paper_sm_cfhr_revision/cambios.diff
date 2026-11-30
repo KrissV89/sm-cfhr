@@ -1,0 +1,922 @@
+Only in paper_sm_cfhr_revision: cambios.diff
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/main.tex paper_sm_cfhr_revision/main.tex
+--- paper_sm_cfhr/main.tex	2026-11-29 11:49:46.721487891 -0500
++++ paper_sm_cfhr_revision/main.tex	2026-11-29 23:25:42.078865673 -0500
+@@ -45,6 +45,11 @@
+ \theoremstyle{thmstylethree}
+ \newtheorem{definition}{Definición}
+ 
++\newcounter{algoritmo}
++\renewcommand{\thealgoritmo}{\arabic{algoritmo}}
++% Marca visible solo en esta carpeta de revision: resolver y borrar antes de entregar.
++\newcommand{\revisar}[1]{\textcolor{red}{[REVISAR: #1]}}
++
+ \DeclareMathOperator{\clip}{clip}
+ \DeclareMathOperator{\MAD}{MAD}
+ \DeclareMathOperator{\diag}{diag}
+@@ -61,7 +66,7 @@
+ 
+ \affil*[1]{\orgdiv{Departamento de Matemáticas y Ciencia de Datos, Programa de Ciencia de Datos}, \orgname{Universidad del Norte}, \orgaddress{\city{Barranquilla}, \country{Colombia}}}
+ 
+-\abstract{El pronóstico determinístico diario ($D+1$) y subestacional ($7$--$28$~días) de generación fotovoltaica en flotas reales enfrenta heterogeneidad de escala cercana a $40\times$, episodios operativos atípicos y degradación de los pronósticos numéricos del tiempo (NWP) con el horizonte. Este trabajo formaliza, analiza matemáticamente, verifica en Lean~4 y evalúa fuera de muestra el estimador \textit{Structured Monotone Capacity-Factor Huber Regressor} (SM-CFHR) sobre $17$ centrales solares colombianas agrupadas en $7$ zonas espaciales ($2024$--$2026$; $9{,}8$--$388{,}0$~MW; $12\,725$ registros útiles). El modelo normaliza causalmente la energía diaria y acumulada por la capacidad máxima vigente al origen ($24\,000\,C_{i,t}$), escala la respuesta mediante mediana y MAD, y minimiza la pérdida de Huber bajo penalización $L_2$ diferenciada ($\alpha_{\mathrm{lin}}$ para dinámica/calendario; $\alpha_{\mathrm{meteo}}$ para variables NWP) y cotas no negativas sobre persistencia reciente e irradiación pronosticada, resuelta vía L-BFGS-B. Se demuestran convexidad global, regularidad $C^1$ con gradiente Lipschitz, existencia, unicidad de los pesos y condicional del intercepto, condiciones KKT, acotación de influencia en respuesta y monotonía parcial tras la proyección a $[0,1]$, respaldadas por $26$ declaraciones en Lean~4 sobre $\mathbb{R}$. En $28$ configuraciones fuera de muestra ($14\,625$ unidades por variante) comparando sistemas completos tal como fueron configurados frente a $22$ referencias en energía bruta, \texttt{SM-CFHR-Fixed} ($B=0$) alcanza rango medio $2{,}93/23$ en $\mathrm{MAE}_{\mathrm{macro}}$ ($\text{kWh}$, $18/28$ victorias descriptivas frente a \texttt{Mejor\_Bib}), $4{,}00/23$ en factor de capacidad adimensional ($\mathrm{MAE}_{\mathrm{CF,macro}}$, $16/28$ victorias) y supera a \texttt{SM-CFHR-HPO} ($B=25$) en $19/28$ escenarios con un coste de pared $59\times$ menor. En el análisis retrospectivo posterior (\texttt{v2.0.0}) sobre $\mathrm{MAE}_{\mathrm{macro}}$ con bloques disjuntos ($h_{\mathrm{serie}}=1$), se observan diferencias estadísticamente significativas tras Holm en los $5$ escenarios espaciotemporales con clima frente a \texttt{Mejor\_Bib} seleccionado \textit{ex post} ($p_{\mathrm{Holm}} \le 5{,}21\times 10^{-6}$, $T_{\mathrm{eff,macro}} \ge 30{,}82$) y en las $45/45$ comparaciones pareadas frente a las nueve bibliotecas ($p_{\mathrm{Holm,252}} \le 0{,}0417$), mientras en estrategia directa intraplanta sin clima el modelo pierde hasta $+24{,}24\%$. Dado que las $22$ referencias operaron en energía bruta ($\text{kWh}$) y la inferencia sobre la cohorte explorada es retrospectiva, no se declara superioridad algorítmica universal ni validación prospectiva independiente.}
++\abstract{El pronóstico determinístico diario ($D+1$) y subestacional ($7$--$28$~días) de generación fotovoltaica es necesario para operar sistemas eléctricos con participación solar creciente, pero en flotas reales enfrenta heterogeneidad de escala cercana a $40\times$, episodios operativos atípicos y pronósticos numéricos del tiempo (NWP) cuya habilidad decae con el horizonte. Los trabajos revisados modelan el rendimiento mediante regresión bajo pérdida cuadrática o aprendizaje automático con potencia simulada o sin horizontes subestacionales, y dejan abierto el papel de la regularización diferenciada del bloque meteorológico en regiones tropicales. Este trabajo propone y analiza el estimador \textit{Structured Monotone Capacity-Factor Huber Regressor} (SM-CFHR), que normaliza causalmente por la capacidad vigente al origen ($24\,000\,C_{i,t}$) y minimiza una pérdida de Huber con penalización $L_2$ diferenciada y cotas no negativas mediante L-BFGS-B. Se demuestran sus propiedades convexas, respaldadas por $26$ declaraciones en Lean~4. La evaluación fuera de muestra cubre $17$ centrales colombianas ($2024$--$2026$) en $28$ configuraciones frente a $22$ referencias en energía bruta: \texttt{SM-CFHR-Fixed} alcanza rango medio $2{,}93/23$ en $\mathrm{MAE}_{\mathrm{macro}}$ ($18/28$ victorias descriptivas frente a \texttt{Mejor\_Bib}) y supera a \texttt{SM-CFHR-HPO} en $19/28$ escenarios con un coste de pared $59\times$ menor. En el análisis retrospectivo posterior (\texttt{v2.0.0}) las diferencias son significativas tras Holm en los $5$ escenarios espaciotemporales con clima ($p_{\mathrm{Holm}} \le 5{,}21\times 10^{-6}$), mientras que en estrategia directa intraplanta sin clima el modelo pierde hasta $+24{,}24\%$. El aporte es un estimador convexo, de bajo coste computacional y verificado formalmente, con asociación favorable en transferencia espaciotemporal con meteorología. Como las referencias operan en energía bruta y la inferencia es retrospectiva, no se declara superioridad algorítmica universal ni validación prospectiva independiente.}
+ 
+ \keywords{Pronóstico fotovoltaico, Factor de capacidad, Pérdida de Huber, Regularización estructurada, Restricciones de monotonía, Verificación formal en Lean~4}
+ 
+Only in paper_sm_cfhr_revision/scripts: figstyle.py
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/scripts/generate_conceptual_figures.py paper_sm_cfhr_revision/scripts/generate_conceptual_figures.py
+--- paper_sm_cfhr/scripts/generate_conceptual_figures.py	2026-11-27 13:31:39.407346870 -0500
++++ paper_sm_cfhr_revision/scripts/generate_conceptual_figures.py	2026-11-29 23:19:28.524748510 -0500
+@@ -1,97 +1,59 @@
+-"""Generate clean vector conceptual/mathematical figures for SM-CFHR in Spanish."""
++"""Figuras conceptuales de SM-CFHR (PDF vectorial, texto en ingles, tamano final).
++
++Estilo y reglas: ver figstyle.py (guia de redaccion metodologica, seccion 3.9).
++Las figuras fig_sm_cfhr_arquitectura va en el texto principal (5.15 in);
++las demas van en el suplemento (6.3 in). Los titulos van en \\caption, no en la figura.
++"""
+ 
+ from __future__ import annotations
+ 
+ from pathlib import Path
+ 
+-import matplotlib
+-matplotlib.use("Agg")
+-import matplotlib.pyplot as plt
+-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+ import numpy as np
+ 
+-plt.rcParams.update({
+-    "font.family": "sans-serif",
+-    "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+-    "font.size": 12.0,
+-    "axes.titlesize": 13.0,
+-    "axes.titleweight": "bold",
+-    "axes.labelsize": 12.0,
+-    "xtick.labelsize": 11.0,
+-    "ytick.labelsize": 11.0,
+-    "legend.fontsize": 10.5,
+-    "figure.dpi": 300,
+-    "pdf.fonttype": 42,
+-    "ps.fonttype": 42,
+-    "axes.spines.top": False,
+-    "axes.spines.right": False,
+-})
++import figstyle as fs
++from figstyle import arrow, box, new_diagram, save
++import matplotlib.pyplot as plt
+ 
+ OUT_DIR = Path(__file__).resolve().parents[1] / "figures"
+ OUT_DIR.mkdir(parents=True, exist_ok=True)
+ 
+ 
+-def _box(ax, x, y, w, h, text, fc="#F5F7FA", ec="#2B4C7E", lw=1.3, fs=11.0, ls="-"):
+-    patch = FancyBboxPatch(
+-        (x, y), w, h,
+-        boxstyle="round,pad=0.04,rounding_size=0.08",
+-        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls,
+-    )
+-    ax.add_patch(patch)
+-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color="#1A202C")
+-
+-
+-def _arrow(ax, x1, y1, x2, y2, color="#2D3748", lw=1.4, style="-|>"):
+-    arr = FancyArrowPatch((x1, y1), (x2, y2), arrowstyle=style, mutation_scale=13, color=color, linewidth=lw)
+-    ax.add_patch(arr)
+-
+-
+ def make_fig_arquitectura() -> None:
+-    fig, ax = plt.subplots(figsize=(13.0, 5.4))
+-    ax.set_xlim(0, 13.0)
+-    ax.set_ylim(0, 5.4)
+-    ax.axis("off")
+-
+-    _box(ax, 0.25, 3.15, 2.75, 1.55,
+-         "1. Entradas físicas en t\n$y_{i,s}$ (kWh/día), $C_{i,t}$ (MW)\n$E^{\\max}_{i,t} = 24\\,000\\,C_{i,t}$",
+-         fc="#EDF2F7", ec="#2B4C7E", fs=11.0)
+-
+-    _box(ax, 3.45, 3.15, 2.95, 1.55,
+-         "2. Espacio adimensional FC\nCalendario (4) + $\\mathrm{cf}_{30}$\n$+\\,\\gamma_h\\Delta_{7,30},\\,\\gamma_h\\Delta_{1,7}$\n+ NWP (5) + Anomalías (5)",
+-         fc="#EBF8FF", ec="#2B6CB0", fs=11.0)
+-
+-    _box(ax, 6.85, 3.15, 2.85, 1.55,
+-         "3. Preprocesamiento interno\nImputación mediana $\\mu_{\\mathrm{train}}$\n$Z = (X - \\bar{X}) / \\tilde{s}$\n$\\tilde{y} = (y_{\\mathrm{cf}} - m_y) / \\sigma_{\\mathrm{MAD}}$",
+-         fc="#E6FFFA", ec="#2C7A7B", fs=11.0)
+-
+-    _box(ax, 10.15, 3.15, 2.6, 1.55,
+-         "4. Optimización convexa\nL-BFGS-B ($O(np)$/eval)\nHuber $\\rho_\\delta$ + $L_2$ diag.\n$w_j \\geq 0\\;(j \\in \\mathcal{M}_+)$",
+-         fc="#FFF5F5", ec="#9B2C2C", fs=11.0)
+-
+-    _box(ax, 1.5, 0.55, 4.7, 1.6,
+-         "5. Reconstrucción y truncamiento\n$\\widehat{\\mathrm{cf}}_q = \\mathrm{clip}(m_y + \\sigma_{\\mathrm{MAD}}(\\hat{b} + \\mathbf{z}_q^\\top \\hat{\\mathbf{w}}),\\, 0,\\, 1)$\n$\\hat{y}_q = \\widehat{\\mathrm{cf}}_q \\cdot 24\\,000\\,C_{i,t} \\cdot H_{\\mathrm{dir}}$ (kWh)",
+-         fc="#FEFCBF", ec="#975A16", fs=11.0)
+-
+-    _box(ax, 6.9, 0.55, 4.8, 1.6,
+-         "6. Variantes y regímenes\nFija ($B=0$): $\\delta=1{,}35,\\,\\alpha_{\\mathrm{lin}}=0{,}01,\\,\\alpha_{\\mathrm{meteo}}=0{,}10$\nHPO ($B=25$): Optuna TPE en CV anidada\nModos: $D+1$, Directo ($H_{\\mathrm{dir}}=H$), Recursivo",
+-         fc="#F0FFF4", ec="#276749", fs=11.0)
+-
+-    _arrow(ax, 3.0, 3.92, 3.45, 3.92)
+-    _arrow(ax, 6.4, 3.92, 6.85, 3.92)
+-    _arrow(ax, 9.7, 3.92, 10.15, 3.92)
+-    _arrow(ax, 11.45, 3.15, 11.45, 2.55)
+-    _arrow(ax, 11.45, 2.55, 3.85, 2.55)
+-    _arrow(ax, 3.85, 2.55, 3.85, 2.15)
+-    _arrow(ax, 6.2, 1.35, 6.9, 1.35)
+-
+-    ax.set_title("Arquitectura matemática y flujo de estimación de SM-CFHR", pad=10, fontweight="bold")
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_sm_cfhr_arquitectura.pdf", bbox_inches="tight")
+-    plt.close(fig)
++    W, H = fs.MAIN_W, 5.35
++    fig, ax = new_diagram(W, H)
++    bw, bh, gx, gy = 2.4, 1.42, 0.35, 0.46
++    x1, x2 = 0.0, bw + gx
++    ys = [H - bh, H - 2 * bh - gy, H - 3 * bh - 2 * gy]
++
++    box(ax, x1, ys[0], bw, bh, "1. Inputs\n$y_{i,s}$ (kWh/day)\n$C_{i,t}$ (MW)\n$E^{\\max}_{i,t}=24\\,000\\,C_{i,t}$",
++        fc="#EDF2F7", ec="#2B4C7E")
++    box(ax, x2, ys[0], bw, bh, "2. CF features\ncalendar (4), $\\mathrm{cf}_{30}$,\ndynamics (2), NWP (5),\nanomalies (5)",
++        fc="#EBF8FF", ec="#2B6CB0")
++    box(ax, x1, ys[1], bw, bh, "3. Preprocessing\n(training data only)\nstandardize $X\\to Z$\nMAD scaling of $y$",
++        fc="#E6FFFA", ec="#2C7A7B")
++    box(ax, x2, ys[1], bw, bh, "4. Convex fit\nHuber $\\rho_\\delta$ + $L_2$\n$w_j\\geq 0,\\ j\\in\\mathcal{M}_+$\nL-BFGS-B",
++        fc="#FFF5F5", ec="#9B2C2C")
++    box(ax, x1, ys[2], bw, bh, "5. Reconstruction\n$\\widehat{\\mathrm{cf}}_q=\\mathrm{clip}(\\cdot,0,1)$\n$\\hat{y}_q=\\widehat{\\mathrm{cf}}_q E^{\\max}_{i,t}H_{\\mathrm{dir}}$",
++        fc="#FEFCBF", ec="#975A16")
++    box(ax, x2, ys[2], bw, bh, "6. Variants, modes\nFixed ($B=0$)\nHPO ($B=25$)\n$D{+}1$, direct, recursive",
++        fc="#F0FFF4", ec="#276749")
++
++    ym = [y + bh / 2 for y in ys]
++    arrow(ax, x1 + bw, ym[0], x2, ym[0])                      # 1 -> 2
++    arrow(ax, x2 + bw / 2, ys[0], x2 + bw / 2, ys[0] - gy / 2)  # 2 -> down
++    arrow(ax, x2 + bw / 2, ys[0] - gy / 2, x1 + bw / 2, ys[0] - gy / 2, style="-")
++    arrow(ax, x1 + bw / 2, ys[0] - gy / 2, x1 + bw / 2, ys[1] + bh)  # -> 3
++    arrow(ax, x1 + bw, ym[1], x2, ym[1])                      # 3 -> 4
++    arrow(ax, x2 + bw / 2, ys[1], x2 + bw / 2, ys[1] - gy / 2)  # 4 -> down
++    arrow(ax, x2 + bw / 2, ys[1] - gy / 2, x1 + bw / 2, ys[1] - gy / 2, style="-")
++    arrow(ax, x1 + bw / 2, ys[1] - gy / 2, x1 + bw / 2, ys[2] + bh)  # -> 5
++    arrow(ax, x1 + bw, ym[2], x2, ym[2])                      # 5 -> 6
++    save(fig, OUT_DIR / "fig_sm_cfhr_arquitectura.pdf", "arquitectura")
+ 
+ 
+ def make_fig_huber_estructura() -> None:
+-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8))
++    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(fs.SUPP_W, 8.4))
+ 
+     r = np.linspace(-3.5, 3.5, 500)
+     delta = 1.35
+@@ -99,158 +61,120 @@
+     quad = 0.5 * r**2
+     psi = np.where(np.abs(r) <= delta, r, delta * np.sign(r))
+ 
+-    ax1.plot(r, quad, "--", color="#4A5568", lw=2.0, label=r"Cuadrática $\frac{1}{2}r^2$")
+-    ax1.plot(r, huber, "-", color="#1A365D", lw=2.4, label=r"Huber $\rho_\delta(r)$ ($\delta=1{,}35$)")
+-    ax1.plot(r, psi, "-.", color="#9B2C2C", lw=2.0, label=r"Derivada $\psi_\delta(r)$")
+-    ax1.axvline(-delta, color="#718096", ls=":", lw=1.2)
+-    ax1.axvline(delta, color="#718096", ls=":", lw=1.2)
+-    ax1.text(delta + 0.1, -1.45, r"$+\delta$", fontsize=11.5, color="#2D3748")
+-    ax1.text(-delta - 0.52, -1.45, r"$-\delta$", fontsize=11.5, color="#2D3748")
+-    ax1.set_ylim(-1.8, 5.4)
+-    ax1.set_xlabel(r"Residuo estandarizado $r$")
+-    ax1.set_ylabel("Pérdida / gradiente")
+-    ax1.set_title("(a) Pérdida de Huber y derivada acotada")
+-    ax1.legend(frameon=True, loc="upper center")
+-    ax1.grid(alpha=0.25)
++    ax1.plot(r, quad, "--", color=fs.C_GRAY, lw=2.0, label=r"Quadratic $\frac{1}{2}r^2$")
++    ax1.plot(r, huber, "-", color=fs.C_BLUE, lw=2.6, label=r"Huber $\rho_\delta(r)$, $\delta=1.35$")
++    ax1.plot(r, psi, "-.", color=fs.C_RED, lw=2.0, label=r"Derivative $\psi_\delta(r)$")
++    ax1.axvline(-delta, color="#718096", ls=":", lw=2.0)
++    ax1.axvline(delta, color="#718096", ls=":", lw=2.0)
++    ax1.text(delta + 0.08, -2.35, r"$+\delta$", fontsize=fs.FS_BASE)
++    ax1.text(-delta - 0.62, -2.35, r"$-\delta$", fontsize=fs.FS_BASE)
++    ax1.set_ylim(-2.6, 5.8)
++    ax1.set_xlabel(r"Standardized residual $r$ (dimensionless)")
++    ax1.set_ylabel("Loss / gradient (a.u.)")
++    ax1.legend(loc="upper center", ncol=1)
++    ax1.text(0.0, 1.02, "(a)", transform=ax1.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom")
+ 
+     w_cf = np.linspace(-0.4, 1.2, 200)
+     w_rad = np.linspace(-0.4, 1.2, 200)
+     W_CF, W_RAD = np.meshgrid(w_cf, w_rad)
+-    Z_obj = 0.5 * (0.01 * (W_CF - 0.65)**2 + 0.10 * (W_RAD + 0.12)**2) + 0.002 * (W_CF - 0.65) * (W_RAD + 0.12)
++    Z_obj = 0.5 * (0.01 * (W_CF - 0.65) ** 2 + 0.10 * (W_RAD + 0.12) ** 2) + 0.002 * (W_CF - 0.65) * (W_RAD + 0.12)
+ 
+-    ax2.axvspan(0, 1.2, ymin=0.27, ymax=1.0, color="#EBF8FF", alpha=0.7,
+-                label=r"Región factible $\mathcal{C}$ ($w_{\mathrm{cf30}}\geq 0,\, w_{\mathrm{rad}}\geq 0$)")
+-    cs = ax2.contour(W_CF, W_RAD, Z_obj, levels=9, colors="#2C5282", linewidths=1.1, linestyles="-")
+-    ax2.clabel(cs, inline=True, fontsize=9.5, fmt="%.3f")
+-    ax2.axhline(0, color="#9B2C2C", lw=1.8, ls="-")
+-    ax2.axvline(0, color="#9B2C2C", lw=1.8, ls="-")
+-    ax2.plot(0.65, -0.12, "o", color="#4A5568", ms=8, label="Óptimo sin restricción")
+-    ax2.plot(0.65, 0.0, "s", color="#9B2C2C", ms=8, label="Óptimo KKT restringido")
++    ax2.axvspan(0, 1.2, ymin=0.27, ymax=1.0, color="#D6EBFA", alpha=0.8, label=r"Feasible region $\mathcal{C}$")
++    cs = ax2.contour(W_CF, W_RAD, Z_obj, levels=7, colors="#2C5282", linewidths=2.0, linestyles="-")
++    ax2.clabel(cs, inline=True, fontsize=10.5, fmt="%.3f")
++    ax2.axhline(0, color=fs.C_RED, lw=2.0)
++    ax2.axvline(0, color=fs.C_RED, lw=2.0)
++    ax2.plot(0.65, -0.12, "o", color=fs.C_GRAY, ms=9, label="Unconstrained optimum")
++    ax2.plot(0.65, 0.0, "s", color=fs.C_RED, ms=9, label="Constrained KKT optimum")
+     ax2.set_xlim(-0.35, 1.15)
+     ax2.set_ylim(-0.35, 0.95)
+-    ax2.set_xlabel(r"$w_{\mathrm{cf30}}$ ($\alpha_{\mathrm{lin}} = 0{,}01$)")
+-    ax2.set_ylabel(r"$w_{\mathrm{rad}}$ ($\alpha_{\mathrm{meteo}} = 0{,}10$)")
+-    ax2.set_title(r"(b) Contornos $L_2$ anisotrópicos y cota activa")
+-    ax2.legend(frameon=True, loc="upper right", fontsize=9.8)
+-    ax2.grid(alpha=0.25)
+-
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_huber_estructura.pdf", bbox_inches="tight")
+-    plt.close(fig)
++    ax2.set_xlabel(r"$w_{\mathrm{cf30}}$ ($\alpha_{\mathrm{lin}}=0.01$)")
++    ax2.set_ylabel(r"$w_{\mathrm{rad}}$ ($\alpha_{\mathrm{meteo}}=0.10$)")
++    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1)
++    ax2.text(0.0, 1.02, "(b)", transform=ax2.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom")
++
++    fig.tight_layout(h_pad=2.0)
++    save(fig, OUT_DIR / "fig_huber_estructura.pdf", "huber")
+ 
+ 
+ def make_fig_validacion_anidada() -> None:
+-    fig, ax = plt.subplots(figsize=(12.4, 5.0))
+-    ax.set_xlim(0, 12.4)
+-    ax.set_ylim(0, 5.0)
+-    ax.axis("off")
+-
+-    ax.text(0.3, 4.45, "Validación cruzada externa: corte causal + leave-one-group-out en ET (G = 7 zonas)",
+-            fontsize=12.0, fontweight="bold", color="#1A202C")
+-
+-    _box(ax, 0.3, 3.3, 5.2, 0.85, "Entrenamiento externo $\\mathcal{D}_{\\mathrm{train}}$\n$t \\leq t_{\\mathrm{origen}}$ (y $g(j) \\neq g(i)$ en ET)", fc="#EBF8FF", ec="#2B6CB0", fs=11.0)
+-    _box(ax, 5.7, 3.3, 1.7, 0.85, "Embargo causal\n(30 d / $t_{\\mathrm{fin}} \\leq t_0$)", fc="#FEFCBF", ec="#B7791F", fs=10.5, ls="--")
+-    _box(ax, 7.6, 3.3, 4.5, 0.85, "Evaluación OOF externa\nBloques D+1 | Orígenes disjuntos (7–28 d)", fc="#F0FFF4", ec="#276749", fs=10.8)
+-
+-    ax.text(0.3, 2.6, "Validación interna anidada (HPO / Condición B): 3 particiones causales en $\\mathcal{D}_{\\mathrm{train}}$:",
+-            fontsize=11.2, fontweight="bold", color="#2D3748")
+-
+-    for k, (y0, lbl) in enumerate([(1.72, "Pliegue 1"), (0.96, "Pliegue 2"), (0.2, "Pliegue 3")]):
+-        w_tr = 3.0 + 0.65 * (2 - k)
+-        _box(ax, 0.3, y0, w_tr, 0.56, f"{lbl}: Entrenamiento interno (g != g_k en ET)", fc="#EDF2F7", ec="#4A5568", fs=10.0)
+-        _box(ax, 0.4 + w_tr, y0, 1.1, 0.56, "Brecha >=30d", fc="#FEFCBF", ec="#B7791F", fs=9.5, ls="--")
+-        _box(ax, 1.6 + w_tr, y0, 1.9, 0.56, "Validación interna", fc="#FFF5F5", ec="#9B2C2C", fs=10.0)
+-
+-    _box(ax, 8.0, 0.25, 4.1, 1.95,
+-         "Presupuestos comparables\nFija: B = 0 (sin CV interna)\nHPO: B = 25 (Optuna TPE)\nRejilla B (v3): 4 configs/modelo\nImputación y MAD por pliegue",
+-         fc="#FAF5FF", ec="#553C9A", fs=10.2)
+-
+-    _arrow(ax, 7.2, 2.0, 8.0, 1.22)
+-    ax.set_title("Protocolo de validación cruzada causal anidada (sin fuga temporal ni espacial)", pad=8, fontweight="bold")
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_validacion_anidada.pdf", bbox_inches="tight")
+-    plt.close(fig)
++    W, H = fs.SUPP_W, 5.6
++    fig, ax = new_diagram(W, H)
++    ax.text(0.0, H - 0.1, "Outer loop: causal cut + leave-one-group-out in ET ($G=7$ zones)",
++            fontsize=fs.FS_BASE, fontweight="bold", va="top")
++    top = H - 0.65
++    box(ax, 0.0, top - 0.95, 2.9, 0.95, "Outer training\n$t\\leq t_{0}$ (and $g(j)\\neq g(i)$ in ET)",
++        fc="#EBF8FF", ec="#2B6CB0")
++    box(ax, 3.0, top - 0.95, 1.1, 0.95, "Causal\nembargo", fc="#FEFCBF", ec="#B7791F", ls="--")
++    box(ax, 4.2, top - 0.95, 2.1, 0.95, "External OOF\nevaluation", fc="#F0FFF4", ec="#276749")
++
++    ax.text(0.0, top - 1.3, "Inner loop (HPO only): 3 causal splits inside the outer training set",
++            fontsize=fs.FS_BASE, fontweight="bold", va="top")
++    for k, (lbl) in enumerate(["Fold 1", "Fold 2", "Fold 3"]):
++        y0 = top - 2.45 - k * 0.78
++        w_tr = 2.6 + 0.55 * (2 - k)
++        box(ax, 0.0, y0, w_tr, 0.6, f"{lbl}: inner training", fc="#EDF2F7", ec="#4A5568")
++        box(ax, w_tr + 0.08, y0, 0.55, 0.6, "gap", fc="#FEFCBF", ec="#B7791F", ls="--")
++        box(ax, w_tr + 0.71, y0, 1.35, 0.6, "validation", fc="#FFF5F5", ec="#9B2C2C")
++
++    box(ax, 0.0, 0.0, W, 0.8,
++        "Tuning budgets: Fixed $B=0$ | HPO $B=25$ (TPE)\nBaselines: 4-configuration grid",
++        fc="#FAF5FF", ec="#553C9A")
++    save(fig, OUT_DIR / "fig_validacion_anidada.pdf", "validacion")
+ 
+ 
+ def make_fig_despliegue_multihorizonte() -> None:
+-    fig, ax = plt.subplots(figsize=(12.4, 5.2))
+-    ax.set_xlim(0, 12.4)
+-    ax.set_ylim(0, 5.2)
+-    ax.axis("off")
+-
+-    _box(ax, 0.25, 3.45, 11.9, 1.25,
+-         "A. Esquema directo acumulado ($H \\in \\{7, 14, 21, 28\\}$ días, sin meteorología)\n"
+-         "Entrenado en ventanas completas ($t_{\\mathrm{fin}} = t_{\\mathrm{origen}} + H \\leq t_0$); objetivo $Y_{i,t}^{(H)} / (24\\,000\\,H\\,C_{i,t}) \\in [0,1]$.\n"
+-         "Predicción en un paso ($H_{\\mathrm{dir}}=H$) $\\longrightarrow \\hat{Y}_{i,t}^{(H)}$ en kWh totales sin realimentación.",
+-         fc="#EBF8FF", ec="#2B6CB0", fs=11.0)
+-
+-    _box(ax, 0.25, 0.35, 11.9, 2.7, "", fc="#F7FAFC", ec="#276749", lw=1.4)
+-    ax.text(6.2, 2.75, "B. Esquema recursivo causal ($H \\in \\{7, 14, 21, 28\\}$ días, con o sin GEFSv12)",
+-            ha="center", va="center", fontsize=11.8, fontweight="bold", color="#22543D")
+-
+-    _box(ax, 0.5, 0.75, 2.55, 1.65,
+-         "Estado al origen $t_0$\n$C_{i,t_0}$ fijo al origen\nBúfer 30d $y_s$ ($s \\leq t_0$)\nMedia 30d NWP ($\\leq t_0$)",
+-         fc="#EDF2F7", ec="#4A5568", fs=10.2)
+-
+-    _box(ax, 3.45, 0.75, 2.85, 1.65,
+-         "Paso $h \\in \\{1,\\dots,H\\}$\nAmortiguamiento $\\gamma_h = 0{,}85^{h-1}$\npara $\\Delta_{7,30},\\,\\Delta_{1,7}$\n+ GEFSv12($t_0+h$)",
+-         fc="#E6FFFA", ec="#2C7A7B", fs=10.2)
+-
+-    _box(ax, 6.7, 0.75, 2.45, 1.65,
+-         "Predictor SM-CFHR\n$\\widehat{\\mathrm{cf}}_{i,t_0+h\\mid t_0} \\in [0,1]$\n$\\hat{y}_{i,t_0+h\\mid t_0}$ (kWh/d)",
+-         fc="#FFF5F5", ec="#9B2C2C", fs=10.2)
+-
+-    _box(ax, 9.55, 0.75, 2.35, 1.65,
+-         "Actualización causal\nAñadir $\\hat{y}_{i,t_0+h\\mid t_0}$\n(nunca $y$ futuro)\npara el paso $h+1$",
+-         fc="#FEFCBF", ec="#975A16", fs=10.2)
+-
+-    _arrow(ax, 3.05, 1.57, 3.45, 1.57)
+-    _arrow(ax, 6.3, 1.57, 6.7, 1.57)
+-    _arrow(ax, 9.15, 1.57, 9.55, 1.57)
+-    _arrow(ax, 10.72, 0.75, 10.72, 0.48)
+-    _arrow(ax, 10.72, 0.48, 4.87, 0.48)
+-    _arrow(ax, 4.87, 0.48, 4.87, 0.75)
+-
+-    ax.set_title("Despliegue multihorizonte: esquema directo acumulado vs. recursivo causal", pad=8, fontweight="bold")
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_despliegue_multihorizonte.pdf", bbox_inches="tight")
+-    plt.close(fig)
++    W, H = fs.SUPP_W, 5.6
++    fig, ax = new_diagram(W, H)
++    box(ax, 0.0, H - 1.55, W, 1.55,
++        "A. Direct cumulative scheme\n"
++        "$H\\in\\{7,14,21,28\\}$ days, no weather\n"
++        "Trained on complete windows ($t+H\\leq t_{0}$)\n"
++        "One-step prediction ($H_{\\mathrm{dir}}=H$), no feedback",
++        fc="#EBF8FF", ec="#2B6CB0")
++
++    top = H - 1.85
++    box(ax, 0.0, 0.0, W, top, "", fc="#F7FAFC", ec="#276749")
++    ax.text(W / 2, top - 0.22, "B. Recursive causal scheme (with or without GEFSv12)",
++            ha="center", va="center", fontsize=fs.FS_BASE - 0.4, fontweight="bold", color="#22543D")
++    bw, bh = 2.85, 1.35
++    y_top, y_bot = top - 0.45 - bh, 0.45
++    box(ax, 0.15, y_top, bw, bh, "State at origin $t_{0}$\nfixed $C_{i,t_0}$; 30-day\nbuffer; 30-day NWP mean", fc="#EDF2F7", ec="#4A5568")
++    box(ax, 0.15 + bw + 0.3, y_top, bw, bh, "Step $h=1,\\dots,H$\ndamping $\\gamma_h=0.85^{h-1}$\n+ GEFSv12 at $t_{0}+h$", fc="#E6FFFA", ec="#2C7A7B")
++    box(ax, 0.15 + bw + 0.3, y_bot, bw, bh, "SM-CFHR prediction\n$\\hat{y}_{i,t_0+h\\mid t_0}$ (kWh/day)", fc="#FFF5F5", ec="#9B2C2C")
++    box(ax, 0.15, y_bot, bw, bh, "Causal update\nappend own prediction\n(never future $y$)", fc="#FEFCBF", ec="#975A16")
++    arrow(ax, 0.15 + bw, y_top + bh / 2, 0.15 + bw + 0.3, y_top + bh / 2)
++    arrow(ax, 0.15 + bw + 0.3 + bw / 2, y_top, 0.15 + bw + 0.3 + bw / 2, y_bot + bh)
++    arrow(ax, 0.15 + bw + 0.3, y_bot + bh / 2, 0.15 + bw, y_bot + bh / 2)
++    arrow(ax, 0.15 + bw / 2, y_bot + bh, 0.15 + bw / 2, y_top)
++    save(fig, OUT_DIR / "fig_despliegue_multihorizonte.pdf", "despliegue")
+ 
+ 
+ def make_fig_pipeline_reproduccion() -> None:
+-    fig, ax = plt.subplots(figsize=(12.2, 4.2))
+-    ax.set_xlim(0, 12.2)
+-    ax.set_ylim(0, 4.2)
+-    ax.axis("off")
+-
+-    _box(ax, 0.3, 2.05, 2.55, 1.45,
+-         "1. Datos e integridad\nVerificación SHA-256\nPanel y 28 escenarios\n22 referencias oficiales", fc="#EDF2F7", ec="#2B4C7E", fs=10.5)
+-    _box(ax, 3.3, 2.05, 2.65, 1.45,
+-         "2. Motor OOF causal\nFija (B=0) y HPO (B=25)\nRollout recursivo exacto\nCheckpoints atómicos", fc="#EBF8FF", ec="#2B6CB0", fs=10.5)
+-    _box(ax, 6.4, 2.05, 2.65, 1.45,
+-         "3. Inferencia y v3\nDM-HLN-HAC, MCS, SPA\nEquivalencia CF vs kWh\nAblaciones controladas", fc="#F0FFF4", ec="#276749", fs=10.5)
+-    _box(ax, 9.5, 2.05, 2.4, 1.45,
+-         "4. Reproducibilidad\nManifiestos SHA-256\nPruebas automatizadas\nManuscrito y suplemento", fc="#FAF5FF", ec="#553C9A", fs=10.5)
+-
+-    _box(ax, 1.2, 0.35, 9.8, 1.1,
+-         "Invariantes: Núcleo matemático congelado (SHA-256) | Pruebas Lean 4 (v4.36.0)\n"
+-         "Alineación estricta por clave sin descartes silenciosos | Cero datos sintéticos en modo confirmatorio",
+-         fc="#FEFCBF", ec="#975A16", fs=10.5)
+-
+-    _arrow(ax, 2.85, 2.77, 3.3, 2.77)
+-    _arrow(ax, 5.95, 2.77, 6.4, 2.77)
+-    _arrow(ax, 9.05, 2.77, 9.5, 2.77)
+-
+-    ax.set_title("Arquitectura reproducible de evaluación y verificación de integridad", pad=8, fontweight="bold")
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_pipeline_reproduccion.pdf", bbox_inches="tight")
+-    plt.close(fig)
++    W, H = fs.SUPP_W, 4.55
++    fig, ax = new_diagram(W, H)
++    bw, bh, gx = 2.95, 1.45, 0.4
++    ytop = H - bh
++    box(ax, 0.0, ytop, bw, bh, "1. Data and integrity\nSHA-256 checks\n17 plants, 28 scenarios\n22 references", fc="#EDF2F7", ec="#2B4C7E")
++    box(ax, bw + gx, ytop, bw, bh, "2. Causal OOF engine\nFixed ($B=0$), HPO ($B=25$)\nexact recursive rollout\natomic checkpoints", fc="#EBF8FF", ec="#2B6CB0")
++    box(ax, 0.0, ytop - bh - 0.4, bw, bh, "3. Retrospective inference\n(v2.0.0) DM-HLN-HAC,\nMCS, SPA; $D{+}1$ ablations", fc="#F0FFF4", ec="#276749")
++    box(ax, bw + gx, ytop - bh - 0.4, bw, bh, "4. Reproducibility\nSHA-256 manifests\nautomated tests\nmanuscript, supplement", fc="#FAF5FF", ec="#553C9A")
++    arrow(ax, bw, ytop + bh / 2, bw + gx, ytop + bh / 2)
++    arrow(ax, bw + gx + bw / 2, ytop, bw + gx + bw / 2, ytop - 0.2)
++    arrow(ax, bw + gx + bw / 2, ytop - 0.2, bw / 2, ytop - 0.2, style="-")
++    arrow(ax, bw / 2, ytop - 0.2, bw / 2, ytop - 0.4)
++    arrow(ax, bw, ytop - bh - 0.4 + bh / 2, bw + gx, ytop - bh - 0.4 + bh / 2)
++    box(ax, 0.0, 0.0, 2 * bw + gx, 0.75,
++        "Invariants: frozen math core (SHA-256), Lean 4 proofs\n(v4.36.0), strict key alignment, no silent drops",
++        fc="#FEFCBF", ec="#975A16")
++    save(fig, OUT_DIR / "fig_pipeline_reproduccion.pdf", "pipeline")
+ 
+ 
+ if __name__ == "__main__":
++    fs.apply_style()
+     make_fig_arquitectura()
+     make_fig_huber_estructura()
+     make_fig_validacion_anidada()
+     make_fig_despliegue_multihorizonte()
+     make_fig_pipeline_reproduccion()
+-    print("Generated 5 Spanish conceptual PDFs in", OUT_DIR)
++    print("Generated 5 English conceptual PDFs in", OUT_DIR)
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/scripts/generate_oof_figures.py paper_sm_cfhr_revision/scripts/generate_oof_figures.py
+--- paper_sm_cfhr/scripts/generate_oof_figures.py	2026-11-29 11:49:46.721487891 -0500
++++ paper_sm_cfhr_revision/scripts/generate_oof_figures.py	2026-11-29 23:25:09.556412099 -0500
+@@ -1,161 +1,170 @@
+-"""Generate 6 Spanish vector PDF result figures strictly from frozen OOF & verified v2 outputs."""
++"""Figuras de resultados OOF congelados (PDF vectorial, texto en ingles, tamano final).
++
++Estilo y reglas: ver figstyle.py (guia de redaccion metodologica, seccion 3.9).
++Todas las figuras se crean a MAIN_W (5.15 in = \\textwidth de la clase) y se
++insertan con width=\\linewidth; los titulos van en \\caption.
++
++Fuentes de datos (en este orden de busqueda):
++  1) resultados/ del repositorio local de los autores (rutas originales);
++  2) scripts/data_snapshot/ (copia de las dos tablas CSV publicadas que alimentan
++     la figura de rankings).
++fig_res_oof_planta_y_grupos y fig_res_oof_ablaciones_y_conformal requieren las
++tablas originales de resultados/ (no incluidas en este snapshot).
++"""
+ 
+ from __future__ import annotations
+ 
+ import shutil
+ from pathlib import Path
+ 
+-import matplotlib
+-matplotlib.use("Agg")
+-import matplotlib.pyplot as plt
+ import numpy as np
+ import pandas as pd
++import matplotlib.pyplot as plt
+ 
+-plt.rcParams.update({
+-    "font.family": "sans-serif",
+-    "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+-    "font.size": 10.5,
+-    "axes.titlesize": 11.5,
+-    "axes.titleweight": "bold",
+-    "axes.labelsize": 10.5,
+-    "xtick.labelsize": 9.5,
+-    "ytick.labelsize": 9.5,
+-    "legend.fontsize": 9.0,
+-    "figure.dpi": 300,
+-    "pdf.fonttype": 42,
+-    "ps.fonttype": 42,
+-    "axes.spines.top": False,
+-    "axes.spines.right": False,
+-})
++import figstyle as fs
+ 
+ PAPER_DIR = Path(__file__).resolve().parents[1]
+ ROOT_DIR = PAPER_DIR.parents[1]
+ OUT_DIR = PAPER_DIR / "figures"
+ OOF_DIR = ROOT_DIR / "resultados" / "evaluacion_ashr_oof"
+ V2_DIR = ROOT_DIR / "resultados" / "inferencia_revision_independiente_v2"
++SNAP = Path(__file__).resolve().parent / "data_snapshot"
++
++C_SM, C_ALT, C_WARN, C_ACC, C_OBS = fs.C_BLUE, fs.C_GREEN, fs.C_ORANGE, fs.C_PURPLE, "#0F172A"
+ 
+-C_OBS = "#0F172A"
+-C_SM = "#0072B2"
+-C_ALT = "#009E73"
+-C_WARN = "#D55E00"
+-C_ACC = "#CC79A7"
+-C_MUTE = "#64748B"
++SUITE_EN = {
++    "D+1 (37-40)": "D+1",
++    "Rec sin clima (43-46)": "Rec., no weather",
++    "Directo sin clima (48-51)": "Direct, no weather",
++    "Rec con clima (53-56)": "Rec., weather",
++}
++
++
++def _first_existing(*paths: Path) -> Path:
++    for p in paths:
++        if p.exists():
++            return p
++    raise FileNotFoundError("No se encontro ninguna de: " + ", ".join(str(p) for p in paths))
+ 
+ 
+ def fig01_rankings_y_fixed_hpo() -> None:
+-    df = pd.read_csv(V2_DIR / "05_metricas_corregidas" / "metricas_completas_28_escenarios_cf_y_kwh.csv")
+-    cmp_fh = pd.read_csv(OOF_DIR / "metricas" / "comparacion_fixed_vs_hpo.csv")
++    df = pd.read_csv(_first_existing(
++        V2_DIR / "05_metricas_corregidas" / "metricas_completas_28_escenarios_cf_y_kwh.csv",
++        SNAP / "metricas_completas_28_escenarios_cf_y_kwh.csv"))
++    cmp_fh = pd.read_csv(_first_existing(
++        OOF_DIR / "metricas" / "comparacion_fixed_vs_hpo.csv",
++        SNAP / "comparacion_fixed_vs_hpo.csv"))
+ 
+-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.8, 4.1))
+-    df["grupo"] = df["suite"] + " (" + np.where(df["task"] == "espaciotemporal", "ET", "IP") + ")"
++    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(fs.MAIN_W, 5.9), gridspec_kw={"height_ratios": [1.2, 1.0]})
++
++    reg = np.where(df["task"] == "espaciotemporal", "ET", "IP")
++    df["grupo"] = df["suite"].map(SUITE_EN).fillna(df["suite"]) + " (" + reg + ")"
+     g = df.groupby("grupo", as_index=False)[["rango_en_23_kWh", "rango_en_23_CF"]].mean().sort_values("rango_en_23_CF")
+     y = np.arange(len(g))
+-    h = 0.36
+-    ax1.barh(y - h / 2, g["rango_en_23_kWh"], height=h, color=C_WARN, alpha=0.85, label="Rango en MAE (kWh)")
+-    ax1.barh(y + h / 2, g["rango_en_23_CF"], height=h, color=C_SM, alpha=0.90, label="Rango en MAE (FC)")
++    h = 0.38
++    ax1.barh(y - h / 2, g["rango_en_23_kWh"], height=h, color=C_WARN, hatch="//", edgecolor="white", label="Rank on MAE (kWh)")
++    ax1.barh(y + h / 2, g["rango_en_23_CF"], height=h, color=C_SM, label="Rank on MAE (CF)")
+     ax1.set_yticks(y)
+-    ax1.set_yticklabels(g["grupo"], fontsize=8.5)
+-    ax1.set_xlabel("Rango medio entre 23 modelos (menor = mejor)")
+-    ax1.set_title("Sensibilidad de rango: kWh vs. Factor de Capacidad")
+-    ax1.legend(frameon=False, fontsize=8.3)
+-    ax1.grid(axis="x", alpha=0.22, ls=":")
+-
+-    et_vals = cmp_fh[cmp_fh["task"] == "espaciotemporal"]["rel_macro_HPO_vs_Fixed_pct"].to_numpy()
+-    ip_vals = cmp_fh[cmp_fh["task"] == "intraplanta"]["rel_macro_HPO_vs_Fixed_pct"].to_numpy()
+-    bp = ax2.boxplot([et_vals, ip_vals], tick_labels=["Espaciotemporal (14)", "Intraplanta (14)"], patch_artist=True, widths=0.45)
+-    for patch, col in zip(bp["boxes"], [C_SM, C_ACC]):
++    ax1.set_yticklabels(g["grupo"])
++    ax1.invert_yaxis()
++    ax1.set_xlabel("Mean rank (lower is better)")
++    ax1.grid(axis="x")
++    ax1.grid(axis="y", visible=False)
++    ax1.legend(loc="upper right")
++    ax1.text(0.0, 1.02, "(a)", transform=ax1.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom", ha="left")
++
++    et = cmp_fh[cmp_fh["task"] == "espaciotemporal"]["rel_macro_HPO_vs_Fixed_pct"].to_numpy()
++    ip = cmp_fh[cmp_fh["task"] == "intraplanta"]["rel_macro_HPO_vs_Fixed_pct"].to_numpy()
++    bp = ax2.boxplot([et, ip], tick_labels=["Spatiotemporal\n(14 scenarios)", "Intra-plant\n(14 scenarios)"],
++                     patch_artist=True, widths=0.5, medianprops=dict(color=C_OBS, linewidth=2.0),
++                     whiskerprops=dict(linewidth=2.0), capprops=dict(linewidth=2.0), boxprops=dict(linewidth=2.0))
++    for patch, col, hatch in zip(bp["boxes"], [C_SM, C_ACC], ["", "//"]):
+         patch.set_facecolor(col)
+-        patch.set_alpha(0.65)
+-    ax2.axhline(0.0, color=C_OBS, lw=1.0, ls="--")
+-    ax2.set_ylabel("Cambio % MAE_macro (HPO - Fixed)")
+-    ax2.set_title("SM-CFHR-Fixed (B=0) vs. HPO (B=25)")
+-    ax2.text(
+-        0.5, 0.92,
+-        "Fixed vence en 19/28 escenarios\n(14/14 ET; coste 59x menor)",
+-        transform=ax2.transAxes, ha="center", va="top", fontsize=8.5,
+-        bbox=dict(boxstyle="round,pad=0.3", fc="#F8FAFC", ec="#CBD5E1"),
+-    )
+-    ax2.grid(axis="y", alpha=0.22, ls=":")
+-
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_res_oof_rankings_y_fixed_hpo.pdf", bbox_inches="tight")
+-    plt.close(fig)
++        patch.set_alpha(0.6)
++        patch.set_hatch(hatch)
++    ax2.axhline(0.0, color=C_OBS, lw=2.0, ls="--")
++    ax2.set_ylabel(r"Change in MAE$_{\mathrm{macro}}$ (%)" "\n(HPO $-$ Fixed)")
++    ax2.set_ylim(-16, 17)
++    ax2.text(0.5, 0.97, "Fixed wins 19/28 scenarios\n(14/14 in ET)\n59$\\times$ lower cost",
++             transform=ax2.transAxes, ha="center", va="top", fontsize=fs.FS_BASE)
++    ax2.grid(axis="x", visible=False)
++    ax2.text(0.0, 1.02, "(b)", transform=ax2.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom", ha="left")
++
++    fig.tight_layout(h_pad=1.6)
++    fs.save(fig, OUT_DIR / "fig_res_oof_rankings_y_fixed_hpo.pdf", "rankings")
+ 
+ 
+-def fig02_planta_y_grupos() -> None:
++def fig02_planta_y_grupos(out_dir: Path = OUT_DIR) -> None:
+     intra = pd.read_csv(V2_DIR / "05_metricas_corregidas" / "intra_por_planta_capacidad_corregido.csv")
+     inter = pd.read_csv(V2_DIR / "05_metricas_corregidas" / "inter_grupo_et_vs_ip_pareado.csv").sort_values("grupo")
+ 
+-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.8, 4.1))
+-    ax1.scatter(intra["cap_MW_media"], intra["MAE_CF_ASHR"], color=C_SM, s=42, alpha=0.88, label="SM-CFHR-Fixed")
+-    ax1.scatter(intra["cap_MW_media"], intra["MAE_CF_MejorBib"], color=C_WARN, marker="^", s=38, alpha=0.82, label="Mejor biblioteca (kWh)")
++    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(fs.MAIN_W, 6.0))
++    ax1.scatter(intra["cap_MW_media"], intra["MAE_CF_ASHR"], color=C_SM, s=60, label="SM-CFHR-Fixed")
++    ax1.scatter(intra["cap_MW_media"], intra["MAE_CF_MejorBib"], color=C_WARN, marker="^", s=60, label="Best library (kWh)")
+     ax1.set_xscale("log")
+-    ax1.set_xlabel("Capacidad media instalada (MW, escala log)")
+-    ax1.set_ylabel("MAE_CF por planta (cap. diaria al origen)")
+-    ax1.set_title("Error adimensional por planta (D1 ET 5 var.)")
+-    ax1.legend(frameon=False, fontsize=8.3)
+-    ax1.grid(alpha=0.22, ls=":")
++    ax1.set_xlabel("Mean installed capacity (MW, log scale)")
++    ax1.set_ylabel("Per-plant MAE$_{\\mathrm{CF}}$ (dimensionless)")
++    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2, columnspacing=1.0, handletextpad=0.3)
++    ax1.text(0.0, 1.02, "(a)", transform=ax1.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom", ha="left")
+ 
+     x = np.arange(len(inter))
+-    w = 0.35
+-    ax2.bar(x - w / 2, inter["MAE_CF_ET"], width=w, color=C_SM, alpha=0.90, label="Espaciotemporal (ET)")
+-    ax2.bar(x + w / 2, inter["MAE_CF_IP"], width=w, color=C_ALT, alpha=0.85, label="Intraplanta (IP)")
++    w = 0.38
++    ax2.bar(x - w / 2, inter["MAE_CF_ET"], width=w, color=C_SM, label="Spatiotemporal (ET)")
++    ax2.bar(x + w / 2, inter["MAE_CF_IP"], width=w, color=C_ALT, hatch="//", edgecolor="white", label="Intra-plant (IP)")
+     ax2.set_xticks(x)
+-    ax2.set_xticklabels([f"G{int(r.grupo)}\n({int(r.n_pares)})" for r in inter.itertuples(index=False)], fontsize=8.2)
+-    ax2.set_xlabel("Grupo espacial y pares coincidentes (code, date)")
+-    ax2.set_ylabel("MAE_CF medio (cap. diaria al origen)")
+-    ax2.set_title(f"ET vs. IP pareado por grupo (n={int(inter['n_pares'].sum()):,} pares)")
+-    ax2.legend(frameon=False, fontsize=8.3)
+-    ax2.grid(axis="y", alpha=0.22, ls=":")
+-
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_res_oof_planta_y_grupos.pdf", bbox_inches="tight")
+-    plt.close(fig)
++    ax2.set_xticklabels([f"G{int(r.grupo)}\n({int(r.n_pares)})" for r in inter.itertuples(index=False)])
++    ax2.set_xlabel("Spatial group (matched pairs, n)")
++    ax2.set_ylabel("Mean MAE$_{\\mathrm{CF}}$ (dimensionless)")
++    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=2, columnspacing=1.0, handletextpad=0.3)
++    ax2.grid(axis="x", visible=False)
++    ax2.text(0.0, 1.02, "(b)", transform=ax2.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom", ha="left")
+ 
++    fig.tight_layout(h_pad=2.2)
++    fs.save(fig, out_dir / "fig_res_oof_planta_y_grupos.pdf", "planta_y_grupos")
+ 
+-def fig03_ablaciones_y_conformal() -> None:
++
++def fig03_ablaciones_y_conformal(out_dir: Path = OUT_DIR) -> None:
+     abl = pd.read_csv(OOF_DIR / "ablaciones" / "tabla_ablaciones.csv").sort_values("mae_cf")
+     conf_res = pd.read_csv(OOF_DIR / "incertidumbre" / "tabla_conformal_resumen.csv")
+     conf_plt = pd.read_csv(OOF_DIR / "incertidumbre" / "tabla_conformal_por_planta.csv")
+     p90 = conf_plt[conf_plt["nominal_coverage"] == 0.9].sort_values("empirical_coverage")
+ 
+     lbl_map = {
+-        "sin_l2_estructurada": "Sin L2 diferenciada",
+-        "SM-CFHR_completo": "SM-CFHR completo",
+-        "sin_monotonia": "Sin monotonía",
+-        "escala_std_vs_mad": "Escala STD vs. MAD",
+-        "sin_huber_L2": "Sin Huber (L2)",
+-        "energia_bruta_vs_cf": "Energía bruta (sin FC)",
++        "sin_l2_estructurada": "No structured $L_2$",
++        "SM-CFHR_completo": "Full SM-CFHR",
++        "sin_monotonia": "No monotonicity",
++        "escala_std_vs_mad": "STD vs. MAD scale",
++        "sin_huber_L2": "No Huber ($L_2$ loss)",
++        "energia_bruta_vs_cf": "Raw energy (no CF)",
+     }
+ 
+-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.8, 4.1))
++    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(fs.MAIN_W, 6.3), gridspec_kw={"height_ratios": [0.8, 1.3]})
+     y1 = np.arange(len(abl))
+     cols = [C_WARN if v == "energia_bruta_vs_cf" else C_SM for v in abl["ablation_variant"]]
+-    ax1.barh(y1, abl["mae_cf"], color=cols, alpha=0.88)
++    ax1.barh(y1, abl["mae_cf"], color=cols)
+     for idx, v in enumerate(abl["mae_cf"]):
+-        ax1.text(v + 0.003, idx, f"{v:.5f}", va="center", fontsize=8.0)
++        ax1.text(v + 0.004, idx, f"{v:.4f}", va="center", fontsize=fs.FS_TICK - 1)
+     ax1.set_yticks(y1)
+-    ax1.set_yticklabels([lbl_map.get(v, v) for v in abl["ablation_variant"]], fontsize=8.3)
+-    ax1.set_xlim(0, max(abl["mae_cf"]) * 1.22)
+-    ax1.set_xlabel("MAE_CF en corte cronológico D+1")
+-    ax1.set_title("Ablación diagnóstica D+1 (panel real)")
+-    ax1.grid(axis="x", alpha=0.22, ls=":")
++    ax1.set_yticklabels([lbl_map.get(v, v) for v in abl["ablation_variant"]])
++    ax1.set_xlim(0, max(abl["mae_cf"]) * 1.3)
++    ax1.set_xlabel("MAE$_{\\mathrm{CF}}$, chronological $D{+}1$ cut")
++    ax1.grid(axis="y", visible=False)
++    ax1.text(0.0, 1.02, "(a)", transform=ax1.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom", ha="left")
+ 
+     y2 = np.arange(len(p90))
+-    ax2.barh(y2, 100.0 * p90["empirical_coverage"], color=C_SM, alpha=0.88)
+-    ax2.axvline(90.0, color=C_WARN, ls="--", lw=1.3, label="Nominal 90%")
++    ax2.barh(y2, 100.0 * p90["empirical_coverage"], color=C_SM)
++    ax2.axvline(90.0, color=C_WARN, ls="--", lw=2.0, label="Nominal 90%")
+     r90 = float(conf_res[conf_res["nominal_coverage"] == 0.9]["empirical_coverage"].iloc[0]) * 100.0
+-    ax2.axvline(r90, color=C_OBS, ls=":", lw=1.2, label=f"Empírica global ({r90:.2f}%)")
++    ax2.axvline(r90, color=C_OBS, ls=":", lw=2.4, label=f"Pooled ({r90:.2f}%)")
+     ax2.set_yticks(y2)
+-    ax2.set_yticklabels(p90["plant"], fontsize=8.0)
+-    ax2.set_xlabel("Cobertura empírica (%)")
+-    ax2.set_title("Incertidumbre conforme temporal (90% nom.)")
+-    ax2.legend(frameon=False, fontsize=8.2, loc="lower right")
+-    ax2.grid(axis="x", alpha=0.22, ls=":")
+-
+-    fig.tight_layout()
+-    fig.savefig(OUT_DIR / "fig_res_oof_ablaciones_y_conformal.pdf", bbox_inches="tight")
+-    plt.close(fig)
++    ax2.set_yticklabels(p90["plant"], fontsize=fs.FS_TICK - 1)
++    ax2.set_xlabel("Empirical coverage (%)")
++    ax2.legend(loc="lower center", bbox_to_anchor=(0.55, 1.06), ncol=2, columnspacing=0.8, handletextpad=0.3, fontsize=fs.FS_TICK - 1)
++    ax2.grid(axis="y", visible=False)
++    ax2.text(0.0, 1.02, "(b)", transform=ax2.transAxes, fontsize=fs.FS_AXLABEL, fontweight="bold", va="bottom", ha="left")
++
++    fig.tight_layout(h_pad=2.2)
++    fs.save(fig, out_dir / "fig_res_oof_ablaciones_y_conformal.pdf", "ablaciones_conformal")
+ 
+ 
+ def copy_frozen_real_vs_pred_pdfs() -> None:
+@@ -172,9 +181,13 @@
+         shutil.copy2(src, OUT_DIR / dst_name)
+ 
+ 
+-def main() -> None:
++def main(only_snapshot: bool = False) -> None:
++    fs.apply_style()
+     OUT_DIR.mkdir(parents=True, exist_ok=True)
+     fig01_rankings_y_fixed_hpo()
++    if only_snapshot:
++        print("Generated fig_res_oof_rankings_y_fixed_hpo.pdf (snapshot data) in", OUT_DIR)
++        return
+     fig02_planta_y_grupos()
+     fig03_ablaciones_y_conformal()
+     copy_frozen_real_vs_pred_pdfs()
+@@ -182,4 +195,5 @@
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    import sys
++    main(only_snapshot="--snapshot" in sys.argv)
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/sections/01_introduccion.tex paper_sm_cfhr_revision/sections/01_introduccion.tex
+--- paper_sm_cfhr/sections/01_introduccion.tex	2026-11-29 14:33:32.306375195 -0500
++++ paper_sm_cfhr_revision/sections/01_introduccion.tex	2026-11-29 23:12:55.216920118 -0500
+@@ -2,8 +2,12 @@
+ 
+ La operación diaria y la programación subestacional de sistemas eléctricos hidrotérmicos con participación creciente de generación solar fotovoltaica (FV) requieren pronósticos determinísticos confiables desde un día ($D+1$) hasta cuatro semanas ($7$--$28$ días). En el Sistema Interconectado Nacional (SIN) de Colombia, este problema plantea dos exigencias simultáneas: anticipar la producción de centrales individuales con historial propio y estimar la generación de emplazamientos nuevos a partir de plantas de referencia. En ambos casos, la irradiancia incidente, la temperatura de celda, la nubosidad convectiva tropical, la relación DC/AC, las ampliaciones escalonadas de potencia y las restricciones operativas separan la producción medida de la capacidad nominal de placa \cite{mueller2016yield,trigo2021models,purohit2018performance}.
+ 
+-Al modelar una flota heterogénea en unidades de energía bruta ($\text{kWh/día}$), surge una distorsión de escala: en la cohorte analizada ($17$ plantas reales del mercado colombiano, $2024$--$2026$), la capacidad efectiva neta varía entre $9{,}8$~MW y $388{,}0$~MW ($39{,}6\times$). Sin normalización previa, los residuos de las centrales mayores dominan el gradiente y dificultan transferir parámetros entre zonas geográficas. Al mismo tiempo, los registros operativos exhiben colas asimétricas hacia cero por días incompletos, desconexiones parciales, nubosidad severa o restricciones operativas frente a las cuales la pérdida cuadrática ordinaria es vulnerable, y los pronósticos numéricos del tiempo (NWP) pierden habilidad al extenderse el horizonte.
++Al modelar una flota heterogénea en unidades de energía bruta ($\text{kWh/día}$), surge una distorsión de escala: en la cohorte analizada ($17$ plantas reales del mercado colombiano, $2024$--$2026$), la capacidad efectiva neta varía entre $9{,}8$~MW y $388{,}0$~MW ($39{,}6\times$). Sin normalización previa, los residuos de las centrales mayores dominan el gradiente y dificultan transferir parámetros entre zonas geográficas. Al mismo tiempo, los registros operativos exhiben colas asimétricas hacia cero por días incompletos, desconexiones parciales, nubosidad severa o restricciones operativas frente a las cuales la pérdida cuadrática ordinaria es vulnerable, y los pronósticos numéricos del tiempo (NWP) pierden habilidad al extenderse el horizonte. El problema que aborda este trabajo es, por tanto, estimar de forma robusta y transferible la generación diaria de una flota fotovoltaica heterogénea, desde un día hasta cuatro semanas, usando pronósticos meteorológicos solo hasta donde conservan habilidad.
+ 
+-Este trabajo formaliza y evalúa el estimador \textit{Structured Monotone Capacity-Factor Huber Regressor} (\textbf{SM-CFHR}), cuyo diseño responde a esa estructura física: normaliza causalmente los niveles históricos y la respuesta mediante la energía nominal máxima vigente al origen ($24\,000\,C_{i,t}$); estandariza la respuesta con mediana y desviación absoluta mediana (MAD) estimadas en entrenamiento y minimiza la pérdida de Huber \cite{huber1964,huber2009robust}; aplica una penalización $L_2$ diferenciada entre dinámica temporal/calendario ($\alpha_{\mathrm{lin}}$) y variables NWP ($\alpha_{\mathrm{meteo}}$); e impone cotas de no negatividad sobre la persistencia de $30$ días y la irradiación pronosticada, resolviendo el programa convexo mediante L-BFGS-B \cite{byrd1995lbfgsb,zhu1997lbfgsb}. Dado que la arquitectura se fijó tras inspeccionar el panel histórico $2024$--$2026$, la evaluación fuera de muestra (OOF) debe interpretarse bajo la advertencia de reutilización adaptativa \cite{cawley2010overfit} y no sustituye una muestra confirmatoria prospectiva independiente.
++La literatura previa resuelve partes de este problema. Trigo-González et~al.~\cite{trigo2019hourly,trigo2021models} modelaron el \textit{Performance Ratio} mediante regresión múltiple y esquemas no lineales bajo pérdida cuadrática, y Lehmann et~al.~\cite{lehmann2023benchmark} compararon ocho soluciones comerciales intradía. En Colombia, Pico et~al.~\cite{pico2026shortterm} evaluaron aprendizaje automático para $D+1$ sobre $7$ plantas, pero con potencia simulada y sin horizontes subestacionales. El posprocesamiento estadístico de los NWP corrige sesgos locales en $D+1$ \cite{glahn1972mos,yang2021postprocessing}, aunque su habilidad determinística decae hacia la climatología tras las primeras dos semanas \cite{bloomfield2021}. Por su parte, la pérdida de Huber acota la influencia de errores en la respuesta, no la de puntos de apalancamiento en las covariables \cite{huber1964,hampel1986robust}, y su combinación con regularización $L_2$ fue estudiada por Owen~\cite{owen2007}. De esta revisión (Sección~\ref{sec:estado}) se desprenden tres vacíos: (i) la escasez de evaluaciones con generación real medida por el operador y horizontes subestacionales sobre flotas heterogéneas; (ii) el papel abierto de una regularización $L_2$ diferenciada sobre las variables meteorológicas en regiones tropicales; y (iii) la normalización por capacidad vigente aplicada antes de optimizar la función de pérdida, y no solo al reportar métricas \cite{yang2020}, en flotas con ampliaciones escalonadas.
+ 
+-El trabajo aporta tres elementos: (1) la formulación de SM-CFHR integrada en un protocolo multihorizonte causal sin fuga temporal ni espacial; (2) la caracterización convexa y verificación formal en Lean~4 sobre $\mathbb{R}$; y (3) la evaluación fuera de muestra en $28$ configuraciones frente a $22$ referencias en energía bruta (comparando sistemas completos tal como fueron configurados), junto con un análisis retrospectivo macro-alineado ($\mathrm{MAE}_{\mathrm{macro}}$ y $\mathrm{MAE}_{\mathrm{CF,macro}}$) que delimita las asociaciones favorables al régimen espaciotemporal con meteorología y documenta sus derrotas en estrategia directa intraplanta sin clima.
++Este trabajo formaliza y evalúa el estimador \textit{Structured Monotone Capacity-Factor Huber Regressor} (\textbf{SM-CFHR}), cuyo diseño responde a esa estructura física: normaliza causalmente los niveles históricos y la respuesta por la energía nominal máxima vigente al origen ($24\,000\,C_{i,t}$), minimiza la pérdida de Huber \cite{huber1964,huber2009robust} con penalización $L_2$ diferenciada entre dinámica temporal/calendario ($\alpha_{\mathrm{lin}}$) y variables NWP ($\alpha_{\mathrm{meteo}}$), e impone cotas de no negatividad sobre la persistencia de $30$ días y la irradiación pronosticada. El programa resultante es convexo y se resuelve mediante L-BFGS-B \cite{byrd1995lbfgsb,zhu1997lbfgsb}. Dado que la arquitectura se fijó tras inspeccionar el panel histórico $2024$--$2026$, la evaluación fuera de muestra (OOF) debe interpretarse bajo la advertencia de reutilización adaptativa \cite{cawley2010overfit} y no sustituye una muestra confirmatoria prospectiva independiente.
++
++El objetivo es caracterizar en qué regímenes y horizontes SM-CFHR supera, iguala o pierde frente a $22$ referencias, con evidencia fuera de muestra y un protocolo causal sin fuga temporal ni espacial. Frente a los trabajos anteriores, la novedad no está en cada componente por separado (Huber, MAD, $L_2$ y L-BFGS-B son técnicas establecidas), sino en combinarlos en un único estimador convexo con normalización causal por capacidad y cotas de monotonía física, y en evaluarlo sobre generación real medida en $17$ plantas colombianas. El trabajo aporta tres elementos: (1) la formulación de SM-CFHR integrada en un protocolo multihorizonte causal; (2) la caracterización convexa y verificación formal en Lean~4 sobre $\mathbb{R}$; y (3) la evaluación fuera de muestra en $28$ configuraciones frente a $22$ referencias en energía bruta (comparando sistemas completos tal como fueron configurados), junto con un análisis retrospectivo macro-alineado ($\mathrm{MAE}_{\mathrm{macro}}$ y $\mathrm{MAE}_{\mathrm{CF,macro}}$) que delimita las asociaciones favorables al régimen espaciotemporal con meteorología y documenta sus derrotas en estrategia directa intraplanta sin clima.
++
++El resto del artículo se organiza así: la Sección~\ref{sec:estado} presenta los fundamentos y el estado del arte; la Sección~\ref{sec:datos_eda}, los datos y el análisis exploratorio; la Sección~\ref{sec:conjuntos}, los conjuntos experimentales, la formulación y los modelos de referencia; la Sección~\ref{sec:modelo}, el modelo SM-CFHR; la Sección~\ref{sec:propiedades}, sus propiedades matemáticas y su verificación en Lean~4; la Sección~\ref{sec:inferencia}, el protocolo de evaluación e inferencia; la Sección~\ref{sec:resultados}, los resultados; la Sección~\ref{sec:discusion}, la discusión; y la Sección~\ref{sec:conclusiones}, las conclusiones y la disponibilidad de código y datos.
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/sections/03_datos_eda.tex paper_sm_cfhr_revision/sections/03_datos_eda.tex
+--- paper_sm_cfhr/sections/03_datos_eda.tex	2026-11-29 14:33:32.306889292 -0500
++++ paper_sm_cfhr_revision/sections/03_datos_eda.tex	2026-11-29 23:13:14.143704875 -0500
+@@ -1,5 +1,7 @@
+ \section{Datos, depuración de cohorte y análisis exploratorio}\label{sec:datos_eda}
+ 
++\textbf{Tipo de estudio.} Se trata de un estudio cuantitativo, retrospectivo y comparativo sobre datos observacionales de operación: los resultados provienen de predicciones fuera de muestra (OOF) generadas con orígenes cronológicos y congeladas, evaluadas frente a modelos de referencia, y no de un experimento prospectivo (Sección~\ref{sec:inferencia}). Las variables se definen en la Sección~\ref{sec:conjuntos} y las fuentes de información se describen a continuación.
++
+ \subsection{Fuentes de información y depuración causal de la cohorte}
+ 
+ La base empírica abarca del 1 de enero de 2024 al 31 de octubre de 2026 ($1\,035$ días) e integra cuatro fuentes: (1) generación horaria real y capacidad efectiva neta diaria del operador del mercado colombiano XM \cite{xm2026api}; (2) coordenadas verificadas en el \textit{Global Solar Power Tracker} \cite{gem2026solar}; (3) pronósticos horarios a $24\text{ h}$ (promedio de ECMWF IFS $0{,}25^\circ$, GFS e ICON) de la API \textit{Previous Runs} de Open-Meteo \cite{openmeteoPreviousRuns}; y (4) corridas subestacionales NOAA GEFSv12 (\texttt{00~UTC}, hasta $696\text{ h}$ / $29$ días, $65\,688$ registros completos planta--origen--horizonte). Se utilizan exclusivamente pronósticos emitidos con antelación real ($24\text{ h}$ en $D+1$ y \texttt{00~UTC} en GEFSv12), pues aproximar el día siguiente con las primeras horas de archivo introduce una correlación artificial con el reanálisis ($0{,}976$ frente a $0{,}615$).
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/sections/04_conjuntos_experimentales.tex paper_sm_cfhr_revision/sections/04_conjuntos_experimentales.tex
+--- paper_sm_cfhr/sections/04_conjuntos_experimentales.tex	2026-11-29 14:33:32.307214897 -0500
++++ paper_sm_cfhr_revision/sections/04_conjuntos_experimentales.tex	2026-11-29 23:13:29.889596499 -0500
+@@ -2,6 +2,39 @@
+ 
+ Los $28$ escenarios evaluados corresponden a configuraciones experimentales derivadas del mismo panel de $17$ centrales mediante combinaciones de horizonte, estrategia, disponibilidad meteorológica y régimen de generalización (Material Suplementario, Sección~S3, Tabla~S4), por lo que no constituyen $28$ conjuntos de datos independientes.
+ 
++\subsection{Formulación del problema y notación}
++
++Para cada planta $i$, origen $t$ y horizonte $H$, se busca una función $f:\mathcal{X}\to\mathcal{Y}$ con $\mathcal{X}\subseteq\mathbb{R}^p$ y $\mathcal{Y}=[0,1]$ que asigne al vector de predictores $\mathbf{x}_{i,t+h \mid t}$ el factor de capacidad $c_{i,t+h \mid t}$ definido en \eqref{eq:cf_diario} y \eqref{eq:y_directo}; la energía física se reconstruye multiplicando por $24\,000\,C_{i,t}$ (Sección~\ref{sec:modelo}, \eqref{eq:pred_fisica}). El ajuste minimiza la pérdida de Huber regularizada \eqref{eq:objetivo_smcfhr} y el desempeño se mide con el error absoluto medio macro por planta \eqref{eq:mae_macro} (Sección~\ref{sec:inferencia}). La Tabla~\ref{tab:notacion} resume la notación empleada en todo el manuscrito.
++
++\begin{table}[!htbp]
++\caption{Notación principal. El símbolo $\mathbf{z}$ designa los pronósticos NWP en esta sección y las filas de la matriz estandarizada $Z$ en la Sección~\ref{sec:modelo}; el conjunto factible $\mathcal{C}$ no debe confundirse con la capacidad $C_{i,t}$.}\label{tab:notacion}
++\scriptsize
++\setlength{\tabcolsep}{3pt}
++\begin{tabular}{@{}p{3.6cm}p{8.4cm}@{}}
++\toprule
++Símbolo & Significado \\
++\midrule
++$i \in \{1,\dots,M\}$, $M=17$ & Central fotovoltaica; $g(i) \in \{1,\dots,G\}$, $G=7$, su zona espacial \\
++$t$, $h$, $H$ & Origen, paso de pronóstico y horizonte en días ($H \in \{1,7,14,21,28\}$) \\
++$y_{i,s}$, $C_{i,s}$ & Energía diaria ($\text{kWh/día}$) y capacidad efectiva neta ($\text{MW}$) \\
++$E^{\max}_{i,t} = 24\,000\,C_{i,t}$ & Cota energética diaria bajo operación nominal continua \\
++$c_{i,t+h \mid t}$, $c_{i,t}^{(H)}$ & Factor de capacidad objetivo diario y acumulado, truncado a $[0,1]$ \\
++$\mathrm{cf}_{30}$, $\mathrm{cf}_{7}$, $\mathrm{cf}_{1}$ & Niveles recientes causales normalizados por $E^{\max}_{i,t}$ \\
++$H_{\mathrm{dir}}$ & Pasos agregados por predicción ($1$ en $D+1$ y recursivo; $H$ en directo acumulado) \\
++$\mathbf{x} \in \mathbb{R}^p$, $p \in \{7,17\}$ & Vector de predictores sin ($7$) y con ($17$) meteorología \\
++$\mathcal{D}_{\mathrm{train}}$, $n$ & Conjunto de entrenamiento del pliegue y su tamaño \\
++$X$, $Z$ & Matriz de predictores y su versión imputada y estandarizada \\
++$m_y$, $\sigma_y$ & Mediana de la respuesta y escala robusta basada en MAD \\
++$b$, $\mathbf{w}$ & Intercepto y pesos del modelo lineal (sus $p+1$ parámetros) \\
++$\rho_\delta$, $\delta$ & Pérdida de Huber y su umbral \\
++$D_\alpha$, $\alpha_{\mathrm{lin}}$, $\alpha_{\mathrm{meteo}}$ & Penalización $L_2$ diagonal y sus dos niveles (dinámica/calendario y NWP) \\
++$\mathcal{M}_+$, $\mathcal{C}$ & Índices con signo no negativo y conjunto factible de pesos \\
++$B$ & Presupuesto de ensayos TPE ($0$ en Fixed, $25$ en HPO) \\
++$\mathrm{MAE}_{\mathrm{macro}}$, $\mathrm{MAE}_{\mathrm{CF,macro}}$ & Error absoluto medio macro por planta, en $\text{kWh}$ y adimensional \\
++\bottomrule
++\end{tabular}
++\end{table}
++
+ \subsection{Panel base, unidades físicas y filtración causal}
+ 
+ Sea $\mathcal{P} = \{1,\dots,M\}$ ($M=17$) el conjunto de centrales, cada una en una zona espacial fija $g(i) \in \{1,\dots,G\}$ ($G=7$), y sea $\mathcal{T}_i$ el conjunto de días válidos de la planta $i$ entre el 1 de enero de 2024 y el 31 de octubre de 2026. Con energía diaria $y_{i,s} > 0$ ($\text{kWh/día}$) y capacidad efectiva neta $C_{i,s} > 0$ ($\text{MW}$), la cota energética diaria bajo operación nominal continua de $24\text{ h}$ es:
+@@ -59,3 +92,9 @@
+ \end{itemize}
+ 
+ En \texttt{SM-CFHR-HPO}, la búsqueda interna ocurre dentro de $\mathcal{D}_{\mathrm{train}}$ mediante validación cruzada causal de $3$ particiones temporales (embargo de $30$ días en $D+1$; $t_{\mathrm{end}} \le t_{\mathrm{val}}$ en multihorizonte; exclusión espacial en ET). Para horizontes recursivos ($H \in \{7,14,21,28\}$), tanto la validación interna como la evaluación externa fijan $C_{i,t_0}$ y $\bar{\mathbf{z}}^{(30)}_{i,t_0}$ al origen e iteran paso a paso ($h=1,\dots,H$) desplazando el búfer histórico de $30$ días exclusivamente con las predicciones propias $\hat{y}_{i,t_0+h \mid t_0}$ (Material Suplementario, Sección~S3, Algoritmo~S1).
++
++\subsection{Modelos de referencia y comparación justa}
++
++Las $22$ referencias se agrupan en tres familias (inventario completo, con sus citas, en el Material Suplementario, Sección~S3, Tabla~S5): nueve estimadores de biblioteca (\texttt{XGBoost}, \texttt{Random Forest}, \texttt{Ridge}, \texttt{SVR}, \texttt{HistGradientBoosting}, \texttt{k-NN}, \texttt{Lasso}, \texttt{BayesianRidge} y \texttt{DecisionTree}), implementados con \texttt{scikit-learn} (versión $1{,}9{,}0$) y \texttt{xgboost} \revisar{confirmar y citar la versión de xgboost, que no figura en \texttt{requirements-lock.txt}}; doce adaptaciones residuales que modelan el residuo estandarizado respecto a un nivel reciente en $\text{kWh/día}$; y la media móvil causal de $30$ días (\texttt{MM30}). Los modelos se comparan sobre el mismo soporte común alineado de plantas, orígenes y fechas, en las mismas $28$ configuraciones y bajo los mismos regímenes ET e IP.
++
++El presupuesto de ajuste no es idéntico, y conviene explicitarlo. Las referencias con hiperparámetros reciben una rejilla de $4$ configuraciones, \texttt{SM-CFHR-Fixed} no realiza búsqueda ($B=0$; sus valores se fijaron tras inspeccionar el panel histórico, como advierte la Sección~\ref{sec:intro}) y \texttt{SM-CFHR-HPO} emplea $B=25$ ensayos TPE. Por tanto, la variante principal no se beneficia de una búsqueda mayor que la de las referencias. Además, las referencias operan en energía bruta ($\text{kWh}$) y SM-CFHR en factor de capacidad, de modo que la comparación es entre sistemas completos tal como fueron configurados y no entre algoritmos aislados; el efecto de la normalización solo se aísla en la ablación sobre $D+1$ (Sección~\ref{sec:resultados}).
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/sections/05_modelo_sm_cfhr.tex paper_sm_cfhr_revision/sections/05_modelo_sm_cfhr.tex
+--- paper_sm_cfhr/sections/05_modelo_sm_cfhr.tex	2026-11-29 11:49:46.721487891 -0500
++++ paper_sm_cfhr_revision/sections/05_modelo_sm_cfhr.tex	2026-11-29 23:21:43.689455982 -0500
+@@ -4,7 +4,7 @@
+ 
+ \begin{figure}[!htbp]
+ \centering
+-\includegraphics[width=0.96\textwidth]{figures/fig_sm_cfhr_arquitectura.pdf}
++\includegraphics[width=\linewidth]{figures/fig_sm_cfhr_arquitectura.pdf}
+ \caption{Arquitectura matemática de SM-CFHR: normalización causal por capacidad vigente, preprocesamiento sin fuga en entrenamiento, optimización convexa L-BFGS-B con pérdida de Huber y regularización $L_2$ diferenciada, y reconstrucción física acotada.}
+ \label{fig:sm_cfhr_arq}
+ \end{figure}
+@@ -58,6 +58,8 @@
+ \end{equation}
+ Esta formulación extiende la regresión Ridge \cite{hoerl1970} y los híbridos robustos \cite{owen2007}: $D_\alpha$ atenúa las variables NWP mediante $\alpha_{\mathrm{meteo}}$ cuando su habilidad decae en horizontes subestacionales, mientras las cotas en $\mathcal{M}_+$ evitan pendientes negativas espurias por colinealidad. Se evalúan dos variantes (Material Suplementario, Sección~S3, Tabla~S3): \textbf{\texttt{SM-CFHR-Fixed}} ($B=0$, parámetros congelados $\delta=1{,}35$, $\alpha_{\mathrm{lin}}=0{,}01$, $\alpha_{\mathrm{meteo}}=0{,}10$) y \textbf{\texttt{SM-CFHR-HPO}} ($B=25$ ensayos Optuna TPE sobre $\delta \in [0{,}5, 3{,}0]$, $\alpha_{\mathrm{lin}} \in [10^{-4}, 1{,}0]$ y $\alpha_{\mathrm{meteo}} \in [10^{-3}, 10{,}0]$).
+ 
++Respecto a trabajos previos, se reutilizan la pérdida de Huber \cite{huber1964}, el escalado mediante MAD \cite{rousseeuw1993mad}, la penalización $L_2$ \cite{hoerl1970} y el optimizador L-BFGS-B \cite{byrd1995lbfgsb,zhu1997lbfgsb}. Lo propio de SM-CFHR es combinarlos con la normalización causal por $24\,000\,C_{i,t}$, la penalización anisotrópica por bloque (dinámica/calendario frente a NWP) y las cotas de monotonía sobre $\mathcal{M}_+$, dentro de un protocolo multihorizonte sin fuga y con verificación formal (Sección~\ref{sec:propiedades}).
++
+ \subsection{Reconstrucción física y modos de despliegue}
+ 
+ Para una consulta $\mathbf{x}_q \in \mathbb{R}^p$, estandarizada con $(\mu_j, \bar{x}_j, \tilde{s}_j)$ del entrenamiento, la predicción en factor de capacidad y energía física es:
+@@ -68,3 +70,23 @@
+ \label{eq:pred_fisica}
+ \end{equation}
+ con respaldo al promedio histórico $\bar{y}^{(30)}_{i,t}\,H_{\mathrm{dir}}$ si $C_{i,t}$ no fuese finita. En $D+1$ ($H_{\mathrm{dir}}=1$) y en el esquema directo acumulado ($H_{\mathrm{dir}}=H$), \eqref{eq:pred_fisica} se evalúa en un único paso; en el esquema recursivo multihorizonte ($H_{\mathrm{dir}}=1$, $H \in \{7,14,21,28\}$), el modelo ajustado a un paso se itera mediante el Algoritmo~S1 (Material Suplementario, Sección~S3 y Figura~S5). Aunque el ajuste interno \eqref{eq:objetivo_smcfhr} es convexo, la composición recursiva de $H$ pasos realimentando $\hat{y}_{i,t_0+h \mid t_0}$ es no lineal y no convexa en los parámetros.
++
++\subsection{Algoritmo, complejidad y número de parámetros}
++
++El Algoritmo~\ref{alg:smcfhr} resume el ajuste y la predicción de una variante de SM-CFHR; el despliegue recursivo multihorizonte se detalla en el Algoritmo~S1 del Material Suplementario.
++
++\begin{figure}[!htbp]
++\centering
++\fbox{\begin{minipage}{0.95\textwidth}
++\small
++\refstepcounter{algoritmo}\label{alg:smcfhr}\textbf{Algoritmo~\thealgoritmo: Ajuste y predicción de SM-CFHR en un pliegue de entrenamiento}
++\begin{enumerate}
++    \item \textbf{Entrada:} $\mathcal{D}_{\mathrm{train}}$ con $X \in \mathbb{R}^{n \times p}$ y $\mathbf{y} \in [0,1]^n$; hiperparámetros $(\delta,\alpha_{\mathrm{lin}},\alpha_{\mathrm{meteo}})$. En \texttt{SM-CFHR-HPO}, estos se eligen antes mediante $B=25$ ensayos TPE sobre $3$ particiones temporales causales internas; en \texttt{Fixed} se usan $(1{,}35;\,0{,}01;\,0{,}10)$.
++    \item \textbf{Preprocesamiento (solo con $\mathcal{D}_{\mathrm{train}}$):} imputar entradas no finitas con la mediana de cada columna; estandarizar $X$ para obtener $Z$; calcular $m_y$ y $\sigma_y$ según \eqref{eq:mad_scale} y obtener $\tilde{\mathbf{y}} = (\mathbf{y} - m_y)/\sigma_y$.
++    \item \textbf{Optimización:} resolver \eqref{eq:objetivo_smcfhr} con L-BFGS-B (máximo $400$ iteraciones, tolerancia $10^{-7}$), con $w_j \ge 0$ para $j \in \mathcal{M}_+$, y obtener $(\hat{b}, \hat{\mathbf{w}})$.
++    \item \textbf{Predicción para una consulta $\mathbf{x}_q$:} estandarizar con las estadísticas de entrenamiento, calcular $\widehat{\mathrm{cf}}_q = \clip\big(m_y + \sigma_y(\hat{b} + \mathbf{z}_q^\top \hat{\mathbf{w}}),\,0,\,1\big)$ y reconstruir $\hat{y}_q = \widehat{\mathrm{cf}}_q \cdot 24\,000\,C_{i,t}\,H_{\mathrm{dir}}$ según \eqref{eq:pred_fisica}.
++\end{enumerate}
++\end{minipage}}
++\end{figure}
++
++El modelo tiene $p+1$ parámetros entrenables ($8$ sin meteorología y $18$ con ella). Cada evaluación de la función objetivo y su gradiente cuesta $O(np)$; un ajuste con $K$ iteraciones de L-BFGS-B requiere $O(Knp)$ en tiempo y $O(np + mp)$ en memoria ($m=10$ pares de curvatura), y la búsqueda \texttt{HPO} multiplica el coste por $B\,K_{\mathrm{cv}}$ con $K_{\mathrm{cv}}=3$ particiones internas (derivación en el Material Suplementario, Sección~S1). La semilla global fue $2026$ y el entorno computacional (procesador, memoria y versiones de las librerías) se documenta en el Material Suplementario, Sección~S4.
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/sections/07_protocolo_inferencia.tex paper_sm_cfhr_revision/sections/07_protocolo_inferencia.tex
+--- paper_sm_cfhr/sections/07_protocolo_inferencia.tex	2026-11-29 14:33:32.307540178 -0500
++++ paper_sm_cfhr_revision/sections/07_protocolo_inferencia.tex	2026-11-29 23:13:40.601028262 -0500
+@@ -11,7 +11,7 @@
+ \end{equation}
+ donde $e_{m,i,t}$ es $|y_{i,t+1} - \hat{y}_{i,t+1 \mid t}|$ en $D+1$ ($\text{kWh/día}$), $\frac{1}{H}\sum_{h=1}^{H}|y_{i,t+h} - \hat{y}_{i,t+h \mid t}|$ en recursivo ($\text{kWh/día}$) y $|Y_{i,t}^{(H)} - \hat{Y}_{i,t}^{(H)}|$ en directo ($\text{kWh}$ totales, dividido por $H$ al comparar en $\text{kWh/día}$). Tres aspectos de escala: (i) promediar primero por planta iguala la ponderación por longitud de serie, pero en $\text{kWh/día}$ los errores conservan proporcionalidad con la capacidad instalada; (ii) dado que seis centrales (\texttt{3HF5}, \texttt{3IZ6}, \texttt{EPFV}, \texttt{GYPO}, \texttt{MATA}, \texttt{TPUY}) ampliaron su potencia entre $2024$ y $2026$, el MAE adimensional $\mathrm{MAE}_{\mathrm{CF,macro}}$ normaliza cada error individual por $24\,000\,C_{i,t}$ vigente al origen (y por $H$ en directos) —en la ventana $D+1$ evaluada ($2025$-$11$ a $2026$-$07$) ninguna de esas seis centrales cambió de capacidad, mientras que en el análisis por planta y grupo se emplea asimismo la capacidad diaria causal al origen por observación—; y (iii) la razón relativa frente a la generación media por planta se denota $\mathrm{nMAE}_{\mathrm{rel,gen}}$, mientras $\mathrm{Skill}_{\mathrm{RMSE}}$ se define exclusivamente frente a \texttt{MM30}.
+ 
+-Para controlar el sesgo de selección \cite{varma2006bias,cawley2010overfit} (Material Suplementario, Sección~S5, Figura~S7), se separan \texttt{SM-CFHR-Fixed} ($B=0$, sin HPO) y \texttt{SM-CFHR-HPO} ($B=25$ ensayos TPE en $3$ particiones causales internas) frente a los $22$ modelos de referencia (rejilla de $4$ configuraciones). Sobre las $28$ configuraciones ($14\,625$ unidades por variante, $206\,073$ filas), \texttt{Fixed} concluyó en $499{,}75$~s ($8$ trabajadores) frente a $29\,550{,}3$~s ($12$ trabajadores) de \texttt{HPO} ($59\times$ mayor tiempo de pared; Material Suplementario, Sección~S4).
++Para controlar el sesgo de selección \cite{varma2006bias,cawley2010overfit} (Material Suplementario, Sección~S5, Figura~S7), se separan \texttt{SM-CFHR-Fixed} ($B=0$, sin HPO) y \texttt{SM-CFHR-HPO} ($B=25$ ensayos TPE en $3$ particiones causales internas) frente a los $22$ modelos de referencia (rejilla de $4$ configuraciones). Sobre las $28$ configuraciones ($14\,625$ unidades por variante, $206\,073$ filas), \texttt{Fixed} concluyó en $499{,}75$~s ($8$ trabajadores) frente a $29\,550{,}3$~s ($12$ trabajadores) de \texttt{HPO} ($59\times$ mayor tiempo de pared; Material Suplementario, Sección~S4). Todas las ejecuciones usaron la semilla global $2026$ y el entorno computacional (procesador \texttt{AMD Ryzen 7 8845HS}, $16$~GB de RAM, Python~$3{,}11{,}15$ y versiones de las librerías) se detalla en el Material Suplementario, Sección~S4. Como las configuraciones se evalúan con orígenes cronológicos fuera de muestra y no mediante validación cruzada con pliegues repetidos, no se reportan medias y desviaciones estándar sobre pliegues; la incertidumbre se cuantifica con los contrastes pareados DM--HLN--HAC, MCS y SPA de la Sección siguiente, con intervalos conformes (Sección~\ref{sec:resultados}) y, para la sensibilidad a la inicialización, con $10$ semillas ($2026$--$2035$).
+ 
+ \subsection{Protocolo original (v1.0.3) y adaptación inferencial posterior (v2.0.0)}
+ 
+@@ -29,4 +29,6 @@
+     \item \textbf{H4 (Compromiso Fixed vs.\ HPO):} la búsqueda TPE ($B=25$) mejora o iguala a la configuración fija ($B=0$) en regímenes con señal meteorológica sin degradar la generalización fuera de muestra.
+ \end{itemize}
+ 
+-Para investigar H3 sobre el panel real $D+1$ con corte cronológico estricto ($\max t_{\mathrm{train}} < \min t_{\mathrm{val}}$), se ejecutan tres diagnósticos: (1) ablación de $6$ variantes (\texttt{SM-CFHR\_completo}, \texttt{sin\_huber\_L2} con $\delta=10^6$, \texttt{sin\_l2\_estructurada}, \texttt{sin\_monotonia}, \texttt{escala\_std\_vs\_mad} y \texttt{energia\_bruta\_vs\_cf}); (2) sensibilidad unidimensional, estabilidad en $10$ semillas ($2026$--$2035$) y estrés sintético en entrenamiento ($0\%$, $5\%$, $10\%$ de perturbaciones $\pm 0{,}6$ CF y ruido $\sigma=0{,}10$); y (3) intervalos conformes divididos ($80\%$ y $90\%$) \cite{vovk2005conformal,lei2018conformal,barber2023nonexchangeable} e importancia aditiva exacta $\phi_{q,j} = \sigma_y (z_{q,j} - \bar{z}_{\mathrm{train},j})\,\hat{w}_j$.
++\subsection{Diseño del estudio de ablación y diagnósticos complementarios}
++
++La hipótesis H3 se pone a prueba con variantes que eliminan o reemplazan un único componente del modelo completo, manteniendo constante todo lo demás: la pérdida de Huber, la regularización anisotrópica, las cotas de monotonía, el escalado MAD y la normalización por capacidad. Todas las variantes se evalúan con el mismo corte cronológico del panel $D+1$ y con las mismas métricas ($\mathrm{MAE}_{\mathrm{CF}}$ y $\mathrm{MAE}_{\text{kWh/día}}$), y sus resultados se presentan en la Sección~\ref{sec:resultados}. Para investigar H3 sobre el panel real $D+1$ con corte cronológico estricto ($\max t_{\mathrm{train}} < \min t_{\mathrm{val}}$), se ejecutan tres diagnósticos: (1) ablación de $6$ variantes (\texttt{SM-CFHR\_completo}, \texttt{sin\_huber\_L2} con $\delta=10^6$, \texttt{sin\_l2\_estructurada}, \texttt{sin\_monotonia}, \texttt{escala\_std\_vs\_mad} y \texttt{energia\_bruta\_vs\_cf}); (2) sensibilidad unidimensional, estabilidad en $10$ semillas ($2026$--$2035$) y estrés sintético en entrenamiento ($0\%$, $5\%$, $10\%$ de perturbaciones $\pm 0{,}6$ CF y ruido $\sigma=0{,}10$); y (3) intervalos conformes divididos ($80\%$ y $90\%$) \cite{vovk2005conformal,lei2018conformal,barber2023nonexchangeable} e importancia aditiva exacta $\phi_{q,j} = \sigma_y (z_{q,j} - \bar{z}_{\mathrm{train},j})\,\hat{w}_j$.
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/sections/08_resultados.tex paper_sm_cfhr_revision/sections/08_resultados.tex
+--- paper_sm_cfhr/sections/08_resultados.tex	2026-11-29 14:33:32.308249498 -0500
++++ paper_sm_cfhr_revision/sections/08_resultados.tex	2026-11-29 23:21:43.689706104 -0500
+@@ -36,8 +36,8 @@
+ 
+ \begin{figure}[!htbp]
+ \centering
+-\includegraphics[width=0.98\textwidth]{figures/fig_res_oof_rankings_y_fixed_hpo.pdf}
+-\caption{Evaluación OOF primaria y métricas adimensionales: sensibilidad del rango medio entre $\text{kWh}$ ($2{,}93/23$) y factor de capacidad ($4{,}00/23$), y comparación pareada entre \texttt{SM-CFHR-Fixed} ($B=0$) y \texttt{SM-CFHR-HPO} ($B=25$).}
++\includegraphics[width=\linewidth]{figures/fig_res_oof_rankings_y_fixed_hpo.pdf}
++\caption{Evaluación OOF primaria y métricas adimensionales. (a) Sensibilidad del rango medio entre $\text{kWh}$ ($2{,}93/23$) y factor de capacidad ($4{,}00/23$) por familia de tarea y régimen (ET: espaciotemporal; IP: intraplanta). (b) Comparación pareada entre \texttt{SM-CFHR-Fixed} ($B=0$) y \texttt{SM-CFHR-HPO} ($B=25$) sobre las $28$ configuraciones.}
+ \label{fig:res_oof_rankings}
+ \end{figure}
+ 
+diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' paper_sm_cfhr/suplemento.tex paper_sm_cfhr_revision/suplemento.tex
+--- paper_sm_cfhr/suplemento.tex	2026-11-29 11:49:46.724487894 -0500
++++ paper_sm_cfhr_revision/suplemento.tex	2026-11-29 23:21:43.689954710 -0500
+@@ -201,7 +201,7 @@
+ 
+ \begin{figure}[!htbp]
+ \centering
+-\includegraphics[width=0.95\textwidth]{figures/fig_pipeline_reproduccion.pdf}
++\includegraphics[width=\linewidth]{figures/fig_pipeline_reproduccion.pdf}
+ \caption{Arquitectura de ejecución resumible y verificación de integridad de datos y resultados.}
+ \label{fig:sup_pipeline}
+ \end{figure}
+@@ -237,21 +237,21 @@
+ 
+ \begin{figure}[!htbp]
+ \centering
+-\includegraphics[width=0.95\textwidth]{figures/fig_despliegue_multihorizonte.pdf}
++\includegraphics[width=\linewidth]{figures/fig_despliegue_multihorizonte.pdf}
+ \caption{Comparación estructural entre el esquema directo acumulado ($H_{\mathrm{dir}}=H$, sin realimentación) y el despliegue recursivo multihorizonte con actualización causal mediante predicciones propias.}
+ \label{fig:sup_despliegue}
+ \end{figure}
+ 
+ \begin{figure}[!htbp]
+ \centering
+-\includegraphics[width=0.95\textwidth]{figures/fig_huber_estructura.pdf}
+-\caption{Estructura analítica de SM-CFHR: pérdida de Huber $\rho_\delta(r)$ y derivada acotada $\psi_\delta(r)$ para $\delta = 1{,}35$ (izquierda), y curvas de nivel de la penalización $L_2$ anisotrópica con cota activa sobre $\mathcal{C}$ (derecha).}
++\includegraphics[width=\linewidth]{figures/fig_huber_estructura.pdf}
++\caption{Estructura analítica de SM-CFHR: pérdida de Huber $\rho_\delta(r)$ y derivada acotada $\psi_\delta(r)$ para $\delta = 1{,}35$ (a), y curvas de nivel de la penalización $L_2$ anisotrópica con cota activa sobre $\mathcal{C}$ (b).}
+ \label{fig:sup_huber}
+ \end{figure}
+ 
+ \begin{figure}[!htbp]
+ \centering
+-\includegraphics[width=0.95\textwidth]{figures/fig_validacion_anidada.pdf}
++\includegraphics[width=\linewidth]{figures/fig_validacion_anidada.pdf}
+ \caption{Esquema de validación cruzada causal anidada: separación temporal y espacial externa (\textit{leave-one-group-out} en ET) con brecha de embargo causal de $30$ días y validación interna de $3$ particiones para Optuna TPE.}
+ \label{fig:sup_validacion}
+ \end{figure}

@@ -1,0 +1,90 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={SM-CFHR: Regresor Huber Estructurado y Monotono en Factor de Capacidad para Pronostico Fotovoltaico Multi-Planta y Multi-Horizonte},
+  pdfauthor={Jesus David Arevalo Montilla; Enmanuel David Diaz Molinares},
+  pdfsubject={Pronostico fotovoltaico multi-planta y multi-horizonte},
+  pdfkeywords={Pronostico fotovoltaico, Factor de capacidad, Perdida de Huber, Regularizacion estructurada, Restricciones de monotonia, Verificacion formal en Lean 4}
+}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}{Proposición}
+\newtheorem{lemma}{Lema}
+\newtheorem{corollary}{Corolario}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}{Observación}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definición}
+
+\newcounter{algoritmo}
+\renewcommand{\thealgoritmo}{\arabic{algoritmo}}
+% Marca visible solo en esta carpeta de revision: resolver y borrar antes de entregar.
+\newcommand{\revisar}[1]{\textcolor{red}{[REVISAR: #1]}}
+
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\MAD}{MAD}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sign}{sign}
+
+\raggedbottom
+
+\begin{document}
+
+\title[SM-CFHR para pronóstico fotovoltaico multihorizonte]{SM-CFHR: Regresor Huber Estructurado y Monótono en Factor de Capacidad para Pronóstico Fotovoltaico Multi-Planta y Multi-Horizonte}
+
+\author[1]{\fnm{Jesús David} \sur{Arévalo Montilla}}\email{jdarevalo@uninorte.edu.co}
+\author*[1]{\fnm{Enmanuel David} \sur{Diaz Molinares}}\email{denmanuel@uninorte.edu.co}
+
+\affil*[1]{\orgdiv{Departamento de Matemáticas y Ciencia de Datos, Programa de Ciencia de Datos}, \orgname{Universidad del Norte}, \orgaddress{\city{Barranquilla}, \country{Colombia}}}
+
+\abstract{El pronóstico determinístico diario ($D+1$) y subestacional ($7$--$28$~días) de generación fotovoltaica es necesario para operar sistemas eléctricos con participación solar creciente, pero en flotas reales enfrenta heterogeneidad de escala cercana a $40\times$, episodios operativos atípicos y pronósticos numéricos del tiempo (NWP) cuya habilidad decae con el horizonte. Los trabajos revisados modelan el rendimiento mediante regresión bajo pérdida cuadrática o aprendizaje automático con potencia simulada o sin horizontes subestacionales, y dejan abierto el papel de la regularización diferenciada del bloque meteorológico en regiones tropicales. Este trabajo propone y analiza el estimador \textit{Structured Monotone Capacity-Factor Huber Regressor} (SM-CFHR), que normaliza causalmente por la capacidad vigente al origen ($24\,000\,C_{i,t}$) y minimiza una pérdida de Huber con penalización $L_2$ diferenciada y cotas no negativas mediante L-BFGS-B. Se demuestran sus propiedades convexas, respaldadas por $26$ declaraciones en Lean~4. La evaluación fuera de muestra cubre $17$ centrales colombianas ($2024$--$2026$) en $28$ configuraciones frente a $22$ referencias en energía bruta: \texttt{SM-CFHR-Fixed} alcanza rango medio $2{,}93/23$ en $\mathrm{MAE}_{\mathrm{macro}}$ ($18/28$ victorias descriptivas frente a \texttt{Mejor\_Bib}) y supera a \texttt{SM-CFHR-HPO} en $19/28$ escenarios con un coste de pared $59\times$ menor. En el análisis retrospectivo posterior (\texttt{v2.0.0}) las diferencias son significativas tras Holm en los $5$ escenarios espaciotemporales con clima ($p_{\mathrm{Holm}} \le 5{,}21\times 10^{-6}$), mientras que en estrategia directa intraplanta sin clima el modelo pierde hasta $+24{,}24\%$. El aporte es un estimador convexo, de bajo coste computacional y verificado formalmente, con asociación favorable en transferencia espaciotemporal con meteorología. Como las referencias operan en energía bruta y la inferencia es retrospectiva, no se declara superioridad algorítmica universal ni validación prospectiva independiente.}
+
+\keywords{Pronóstico fotovoltaico, Factor de capacidad, Pérdida de Huber, Regularización estructurada, Restricciones de monotonía, Verificación formal en Lean~4}
+
+\maketitle
+
+\input{sections/01_introduccion}
+\input{sections/02_fundamentos_estado_arte}
+\input{sections/03_datos_eda}
+\input{sections/04_conjuntos_experimentales}
+\input{sections/05_modelo_sm_cfhr}
+\input{sections/06_propiedades_y_lean4}
+\input{sections/07_protocolo_inferencia}
+\input{sections/08_resultados}
+\input{sections/09_discusion}
+\input{sections/10_conclusiones_disponibilidad}
+
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\small\setlength{\itemsep}{1pt plus 0.5pt minus 0.5pt}\setlength{\parskip}{0pt}}
+\bibliography{bibliography/bibliography}
+
+\end{document}
