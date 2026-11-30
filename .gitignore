@@ -37,3 +37,12 @@ results/**/events.jsonl
 *.zip
 resultados/auditoria_inferencia_corregida/
 resultados/inferencia_revision_independiente_v2/
+
+# Revision del paper segun la guia del profesor (artefactos de compilacion y entorno local)
+.tools
+.tools/
+docs/paper_sm_cfhr_revision/*.aux
+docs/paper_sm_cfhr_revision/*.bbl
+docs/paper_sm_cfhr_revision/*.blg
+docs/paper_sm_cfhr_revision/*.log
+docs/paper_sm_cfhr_revision/*.out
