@@ -90,3 +90,23 @@ Para usar el LaTeX en otra terminal: `source ~/.local/share/smcfhr-tools/env.sh`
 `CAMBIOS.md`, `cambios.diff`, `compilar.sh`, `main.pdf`, `suplemento.pdf` (recompilados), `scripts/figstyle.py`,
 `scripts/generate_conceptual_figures.py`, `scripts/generate_oof_figures.py`, `scripts/data_snapshot/*.csv`
 (copia de `dashboard-nuevo/data/fuente/37_…` y `38_…`) y las 6 figuras regeneradas.
+
+## 6. Revisión final de AI slop (paper y notebooks)
+
+**Método:** escaneo de patrones en español (metadiscurso, intensificadores, adjetivos vacíos, cierres genéricos, «no X sino Y», verbos pomposos, conectores, guiones largos) más lectura completa del texto de los notebooks. Los notebooks se leyeron **sin ejecutarlos ni modificarlos**.
+
+**Paper — resultado:** muy limpio (casi 0 hallazgos por cada 1 000 palabras; 4 guiones largos en todo el cuerpo). Se corrigieron los pocos casos reales, incluido uno mío:
+- §4.5: «…no es idéntico, y conviene explicitarlo» → «…no es idéntico.»
+- §1: «la novedad no está en cada componente… sino en combinarlos» → «Huber, MAD, L2 y L-BFGS-B son técnicas establecidas; lo nuevo es combinarlas…».
+- §7 y §8: «constituye» → «es»; §10 y suplemento: «reproducción integral» → «completa»; apéndice C: se quitó «claramente».
+- No se tocó el lenguaje matemático («Claramente» en un ejemplo de la demostración, «Asimismo», «robusta» como término técnico).
+- Sigue pendiente (decisión de los autores): partir las frases de más de 100 palabras (p. ej. §4.3, §6 y §8) y acortar el resumen.
+
+**Notebooks — resultado:** también limpios. **No se editaron**: son artefactos ejecutados (5,7 MB), el generador y el notebook deben mantenerse sincronizados, y `docs/auditoria_preflight_final/MANIFIESTO_PREFLIGHT.json` fija un SHA-256 del notebook (que, además, **ya no coincide** con el archivo actual). Cambios opcionales, para hacerlos en `scripts/evaluacion/generar_notebook_ashr.py` y regenerar:
+1. `evaluacion_cientifica_ashr_oof.ipynb`, celda 3: «el estado criptográfico del manifiesto OOF» → «el hash del manifiesto OOF».
+2. Celda 18: «separando explícitamente» → «distinguiendo».
+3. «sin datasets externos» aparece tres veces (celdas 1, 24 y 28). El test exige la frase: conservarla en el Capítulo 8 y quitarla de la celda 24; en el punto 4 del Capítulo 8, «la ausencia de conjuntos externos (sin datasets externos)» es tautología.
+4. Celda 28, punto 2: una sola frase de ≈ 150 palabras; partirla en dos.
+5. Decimales mezclados (`0.7%` en código, `0{,}05` en LaTeX).
+6. Celda 1: la etiqueta de paquete `v3.0.0` puede confundirse con la campaña v3, que está excluida; aclararlo.
+7. `auditoria_inferencia_estadistica.ipynb`, celda 8: «y especialmente en» (menor).
