@@ -40,6 +40,7 @@ project:
     - file: intro.md
     - file: 01_correcciones.md
     - file: 02_datos.md
+    - file: 02_analisis_exploratorio_datos.ipynb
     - file: 03_benchmarks.md
     - file: 04_literatura.md
     - file: 05_modelo_original.md
@@ -49,6 +50,6 @@ project:
     - file: 09_conclusiones.md
     - file: 10_reproducibilidad.md
 site:
-  template: book-theme
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
   options:
     hide_footer_links: false

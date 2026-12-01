@@ -73,6 +73,7 @@ La Tarea 1 mostró la limitación que motiva los modelos propios. Con la meteoro
 |---|---|
 | [1. Trazabilidad de correcciones](01_correcciones.md) | Autoauditoría frente a la guía y auditoría de fuga |
 | [2. Datos: ETL y EDA](02_datos.md) | Fuentes, cohorte, variable objetivo, calidad, relaciones, tabla $D{+}1$, auditoría de fuga y declaración de los datos |
+| [2b. Análisis exploratorio (EDA reconstruido)](02_analisis_exploratorio_datos.ipynb) | Cuaderno ejecutable reconstruido sobre datos reales: depuración de cohorte, escala, atípicos, irradiación, estacionalidad y dependencia espaciotemporal |
 | [3. Modelos benchmark](03_benchmarks.md) | Modelos de referencia, rejillas, presupuesto, resultados de las dos tareas y mejores combinaciones por optimizador |
 | [4. Revisión de literatura y novedad](04_literatura.md) | Matriz de búsqueda en Web of Science, comparación con trabajos afines y declaración de novedad |
 | [5. Modelo original](05_modelo_original.md) | K1 y W1: motivación, formulación, pseudocódigo, propiedades, complejidad, código, pruebas y ablación |

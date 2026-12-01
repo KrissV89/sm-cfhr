@@ -4,6 +4,7 @@ root: intro                      # archivo de entrada
 chapters:
   - file: 01_correcciones        # trazabilidad de correcciones
   - file: 02_datos               # ETL, EDA y declaración de datos
+  - file: 02_analisis_exploratorio_datos # EDA reconstruido (cuaderno ejecutable)
   - file: 03_benchmarks          # modelos benchmark
   - file: 04_literatura          # revisión de literatura y novedad
   - file: 05_modelo_original     # modelo original

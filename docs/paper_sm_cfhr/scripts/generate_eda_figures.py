@@ -6,7 +6,6 @@ import argparse
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
@@ -32,6 +31,31 @@ plt.rcParams.update({
 OUT_DIR = Path(__file__).resolve().parents[1] / "figures"
 DEFAULT_BASE = Path(__file__).resolve().parents[3] / "base_generacion_clima" / "base_planta_dia.csv"
 
+# Upstream raw XM / cohort-selection counts prior to base_planta_dia.csv (documented in 03_datos_eda.tex).
+# The final consolidated panel count (12,756) and all downstream filtered counts are computed directly from df.
+UPSTREAM_DOCUMENTED_COUNTS = (
+    ("Registros brutos recurso-día (XM) [doc.]", 30964),
+    ("Con capacidad neta y energía > 0 [doc.]", 19685),
+    ("Coordenadas verificadas y FC <= 1,05 [doc.]", 13651),
+)
+
+
+def _save_or_return(
+    fig: plt.Figure,
+    stem: str,
+    out_dir: Path | None,
+    formats: tuple[str, ...],
+    close: bool,
+) -> plt.Figure:
+    if out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for ext in formats:
+            ext_clean = ext.lstrip(".")
+            fig.savefig(out_dir / f"{stem}.{ext_clean}", bbox_inches="tight", dpi=300)
+    if close:
+        plt.close(fig)
+    return fig
+
 
 def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     r = 6371.0
@@ -42,15 +66,21 @@ def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return float(2.0 * r * np.arcsin(np.sqrt(a)))
 
 
-def make_cohorte_y_mapa(df: pd.DataFrame) -> None:
-    fig, ax = plt.subplots(figsize=(8.6, 3.6))
-    stages = [
-        "Registros brutos recurso-día (XM)",
-        "Con capacidad neta y energía > 0",
-        "Coordenadas verificadas y FC <= 1,05",
-        "Post-arranque (>=60 d) y >=100 d útiles",
+def make_cohorte_y_mapa(
+    df: pd.DataFrame,
+    out_dir: Path | None = OUT_DIR,
+    formats: tuple[str, ...] = ("pdf",),
+    close: bool = True,
+) -> dict[str, plt.Figure]:
+    n_panel = int(len(df))
+    n_plants = int(df["code"].nunique())
+    n_groups = int(df["grupo"].nunique())
+
+    fig1, ax = plt.subplots(figsize=(8.6, 3.6))
+    stages = [label for label, _ in UPSTREAM_DOCUMENTED_COUNTS] + [
+        "Post-arranque (>=60 d) y >=100 d útiles [panel]",
     ]
-    counts = [30964, 19685, 13651, 12756]
+    counts = [cnt for _, cnt in UPSTREAM_DOCUMENTED_COUNTS] + [n_panel]
     hatches = ["///", "...", "\\\\", ""]
     colors = ["#CBD5E1", "#93C5FD", "#3B82F6", "#1E3A8A"]
     y = np.arange(len(stages))
@@ -62,16 +92,15 @@ def make_cohorte_y_mapa(df: pd.DataFrame) -> None:
     ax.set_yticklabels(stages)
     ax.invert_yaxis()
     ax.set_xlabel("Registros planta-día")
-    ax.set_title("Depuración secuencial de la cohorte (17 plantas FV)")
-    ax.set_xlim(0, 37500)
+    ax.set_title(f"Depuración secuencial de la cohorte ({n_plants} plantas FV)")
+    ax.set_xlim(0, max(counts) * 1.21)
     ax.grid(axis="x", linestyle=":", alpha=0.5)
     for bar, val in zip(bars, counts):
         ax.text(val + 550, bar.get_y() + bar.get_height() / 2, f"{val:,}", va="center", fontsize=11.0, fontweight="bold")
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_flujo_cohorte.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig1.tight_layout()
+    _save_or_return(fig1, "eda_flujo_cohorte", out_dir, formats, close)
 
-    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+    fig2, ax = plt.subplots(figsize=(8.6, 4.6))
     pl = df.groupby(["code", "grupo"]).agg(lat=("lat", "first"), lon=("lon", "first"), cap=("cap_MW", "median")).reset_index()
     cmap = plt.get_cmap("tab10")
     markers = ["o", "s", "^", "D", "v", "P", "X"]
@@ -83,24 +112,32 @@ def make_cohorte_y_mapa(df: pd.DataFrame) -> None:
             color=cmap(g_idx % 10),
             marker=markers[g_idx % len(markers)],
             alpha=0.9, edgecolors="#0F172A", linewidth=0.9,
-            label=f"Zona {int(grp)} ({len(sub)} plantas)",
+            label=f"Zona {int(grp)} ({len(sub)} {'planta' if len(sub) == 1 else 'plantas'})",
         )
     ax.set_xlabel("Longitud (grados)")
     ax.set_ylabel("Latitud (grados)")
-    ax.set_title("Distribución espacial de las 17 plantas (G = 7 zonas, enlace <100 km)")
+    ax.set_title(f"Distribución espacial de las {n_plants} plantas (G = {n_groups} zonas, enlace <100 km)")
     ax.grid(True, linestyle=":", alpha=0.5)
     ax.legend(loc="lower left", ncol=2, frameon=True)
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_mapa_plantas.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig2.tight_layout()
+    _save_or_return(fig2, "eda_mapa_plantas", out_dir, formats, close)
+    return {"eda_flujo_cohorte": fig1, "eda_mapa_plantas": fig2}
 
 
-def make_cobertura_y_horas(df: pd.DataFrame) -> None:
+def make_cobertura_y_horas(
+    df: pd.DataFrame,
+    out_dir: Path | None = OUT_DIR,
+    formats: tuple[str, ...] = ("pdf",),
+    close: bool = True,
+) -> dict[str, plt.Figure]:
     df_v = df[df["horas_xm"] > 6].copy()
+    counts_by_plant = df_v.groupby("code")["date"].count()
+    n_valid = int(len(df_v))
+    d_min = int(counts_by_plant.min())
+    d_max = int(counts_by_plant.max())
 
-    # Use filtered cohort (12,725 records; 251-1,032 valid days) to match text
-    fig, ax = plt.subplots(figsize=(9.2, 5.4))
-    order = df_v.groupby("code")["date"].count().sort_values(ascending=True).index.tolist()
+    fig1, ax = plt.subplots(figsize=(9.2, 5.4))
+    order = counts_by_plant.sort_values(ascending=True).index.tolist()
     for idx, code in enumerate(order):
         sub = df_v[df_v["code"] == code].sort_values("date")
         ax.scatter(sub["date"], np.full(len(sub), idx), s=5.0, color="#1D4ED8", marker="s")
@@ -110,15 +147,14 @@ def make_cobertura_y_horas(df: pd.DataFrame) -> None:
     ax.set_xlim(pd.Timestamp("2023-12-20"), pd.Timestamp("2027-03-10"))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
     ax.tick_params(axis="x", rotation=20)
-    ax.set_title("Cobertura temporal válida (>6 h) por planta (n = 12,725; 251–1,032 d)")
+    ax.set_title(f"Cobertura temporal válida (>6 h) por planta (n = {n_valid:,}; {d_min}–{d_max:,} d)")
     ax.set_xlabel("Fecha")
     ax.set_ylabel("Código de planta")
     ax.grid(axis="x", linestyle=":", alpha=0.45)
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_cobertura_temporal.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig1.tight_layout()
+    _save_or_return(fig1, "eda_cobertura_temporal", out_dir, formats, close)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.2))
+    fig2, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.2))
     hrs = df["horas_xm"].dropna().to_numpy()
     bins = np.arange(0.5, 25.5, 1.0)
     counts, edges = np.histogram(hrs, bins=bins)
@@ -138,7 +174,7 @@ def make_cobertura_y_horas(df: pd.DataFrame) -> None:
 
     incomp = df[df["horas_xm"] <= 6]["fc"].dropna().to_numpy()
     comp = df[df["horas_xm"] > 6]["fc"].dropna().to_numpy()
-    ax2.boxplot([incomp, comp], tick_labels=[f"<= 6 h\n(n={len(incomp)})", f"> 6 h\n(n={len(comp)})"],
+    ax2.boxplot([incomp, comp], tick_labels=[f"<= 6 h\n(n={len(incomp)})", f"> 6 h\n(n={len(comp):,})"],
                 widths=0.45, patch_artist=True,
                 boxprops=dict(facecolor="#DBEAFE", color="#1E3A8A", lw=1.2),
                 medianprops=dict(color="#DC2626", lw=1.8),
@@ -148,15 +184,20 @@ def make_cobertura_y_horas(df: pd.DataFrame) -> None:
     ax2.set_title("(b) Factor de capacidad según completitud")
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
 
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_horas_y_anomalos.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig2.tight_layout()
+    _save_or_return(fig2, "eda_horas_y_anomalos", out_dir, formats, close)
+    return {"eda_cobertura_temporal": fig1, "eda_horas_y_anomalos": fig2}
 
 
-def make_distribucion_y_rendimiento(df: pd.DataFrame) -> None:
+def make_distribucion_y_rendimiento(
+    df: pd.DataFrame,
+    out_dir: Path | None = OUT_DIR,
+    formats: tuple[str, ...] = ("pdf",),
+    close: bool = True,
+) -> dict[str, plt.Figure]:
     df_v = df[df["horas_xm"] > 6].copy()
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 7.6), gridspec_kw={"height_ratios": [1.0, 1.35]})
+    fig1, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 7.6), gridspec_kw={"height_ratios": [1.0, 1.35]})
     fc = df_v["fc"].dropna().to_numpy()
     med = float(np.median(fc))
     q25, q75 = np.percentile(fc, [25, 75])
@@ -181,17 +222,16 @@ def make_distribucion_y_rendimiento(df: pd.DataFrame) -> None:
     ax2.tick_params(axis="y", labelsize=9.5)
     ax2.grid(axis="x", linestyle=":", alpha=0.45)
 
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_distribucion_fc.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig1.tight_layout()
+    _save_or_return(fig1, "eda_distribucion_fc", out_dir, formats, close)
 
-    fig, ax = plt.subplots(figsize=(7.6, 5.2))
+    fig2, ax = plt.subplots(figsize=(7.6, 5.2))
     sub = df_v[["gti10", "fc"]].dropna().copy()
     sub["sy"] = np.where(sub["gti10"] > 0.2, sub["fc"] * 24.0 / sub["gti10"], np.nan)
     anom = sub[sub["sy"] < 0.3]
     norm = sub[sub["sy"] >= 0.3]
     hb = ax.hexbin(norm["gti10"], norm["fc"], gridsize=34, cmap="Blues", mincnt=1, bins="log")
-    fig.colorbar(hb, ax=ax, label="Planta-días (log)")
+    fig2.colorbar(hb, ax=ax, label="Planta-días (log)")
     ax.scatter(anom["gti10"], anom["fc"], color="#DC2626", marker="x", s=34, lw=1.4,
                label=f"Bajo rendimiento < 0,3 ({len(anom)} días; >6 h)", zorder=4)
     xg = np.linspace(0.2, float(sub["gti10"].max()), 100)
@@ -203,15 +243,21 @@ def make_distribucion_y_rendimiento(df: pd.DataFrame) -> None:
     ax.legend(loc="upper left", frameon=True)
     ax.grid(True, linestyle=":", alpha=0.45)
 
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_rendimiento_especifico.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig2.tight_layout()
+    _save_or_return(fig2, "eda_rendimiento_especifico", out_dir, formats, close)
+    return {"eda_distribucion_fc": fig1, "eda_rendimiento_especifico": fig2}
 
 
-def make_estacionalidad_y_dependencia(df: pd.DataFrame) -> None:
+def make_estacionalidad_y_dependencia(
+    df: pd.DataFrame,
+    out_dir: Path | None = OUT_DIR,
+    formats: tuple[str, ...] = ("pdf",),
+    close: bool = True,
+) -> dict[str, plt.Figure]:
     df_v = df[df["horas_xm"] > 6].copy()
+    n_plants = int(df_v["code"].nunique())
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9.2, 6.4), gridspec_kw={"height_ratios": [1.0, 1.45]}, sharex=True)
+    fig1, (ax1, ax2) = plt.subplots(2, 1, figsize=(9.2, 6.4), gridspec_kw={"height_ratios": [1.0, 1.45]}, sharex=True)
     df_m = df_v.copy()
     df_m["ym"] = pd.to_datetime(df_m["date"]).dt.to_period("M").dt.to_timestamp()
     piv = df_m.pivot_table(index="code", columns="ym", values="fc", aggfunc="mean")
@@ -238,13 +284,12 @@ def make_estacionalidad_y_dependencia(df: pd.DataFrame) -> None:
     ax2.tick_params(axis="x", rotation=20)
     ax2.set_title("(b) Factor de capacidad medio mensual por planta")
     ax2.set_xlabel("Mes")
-    fig.colorbar(im, ax=ax2, orientation="vertical", fraction=0.03, pad=0.02, label="FC medio")
+    fig1.colorbar(im, ax=ax2, orientation="vertical", fraction=0.03, pad=0.02, label="FC medio")
 
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_estacionalidad.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig1.tight_layout()
+    _save_or_return(fig1, "eda_estacionalidad", out_dir, formats, close)
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.8, 7.2))
+    fig2, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.8, 7.2))
     lags = np.arange(1, 31)
     acfs = []
     for _, grp in df_v.groupby("code"):
@@ -253,8 +298,8 @@ def make_estacionalidad_y_dependencia(df: pd.DataFrame) -> None:
         acfs.append(vals)
         ax1.plot(lags, vals, color="#94A3B8", lw=1.0, alpha=0.65)
     med_acf = np.nanmedian(np.array(acfs), axis=0)
-    ax1.plot(lags, med_acf, color="#1D4ED8", lw=2.4, label="Mediana en 17 plantas")
-    ax1.plot([], [], color="#94A3B8", lw=1.2, label="Plantas individuales (17)")
+    ax1.plot(lags, med_acf, color="#1D4ED8", lw=2.4, label=f"Mediana en {n_plants} plantas")
+    ax1.plot([], [], color="#94A3B8", lw=1.2, label=f"Plantas individuales ({n_plants})")
     ax1.axhline(0.0, color="#0F172A", lw=1.0, ls="--")
     ax1.set_title("(a) Autocorrelación temporal del FC diario")
     ax1.set_xlabel("Rezago (días)")
@@ -288,12 +333,17 @@ def make_estacionalidad_y_dependencia(df: pd.DataFrame) -> None:
     ax2.legend(frameon=True)
     ax2.grid(True, which="both", linestyle=":", alpha=0.45)
 
-    fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_dependencia.pdf", bbox_inches="tight")
-    plt.close(fig)
+    fig2.tight_layout()
+    _save_or_return(fig2, "eda_dependencia", out_dir, formats, close)
+    return {"eda_estacionalidad": fig1, "eda_dependencia": fig2}
 
 
-def make_clima(df: pd.DataFrame) -> None:
+def make_clima(
+    df: pd.DataFrame,
+    out_dir: Path | None = OUT_DIR,
+    formats: tuple[str, ...] = ("pdf",),
+    close: bool = True,
+) -> dict[str, plt.Figure]:
     df_v = df[df["horas_xm"] > 6].copy()
 
     fig, axes = plt.subplots(3, 2, figsize=(10.4, 9.6))
@@ -327,23 +377,38 @@ def make_clima(df: pd.DataFrame) -> None:
     ax6.grid(True, linestyle=":", alpha=0.4)
 
     fig.tight_layout()
-    fig.savefig(OUT_DIR / "eda_clima.pdf", bbox_inches="tight")
-    plt.close(fig)
+    _save_or_return(fig, "eda_clima", out_dir, formats, close)
+    return {"eda_clima": fig}
+
+
+def generate_all_eda_figures(
+    df: pd.DataFrame,
+    out_dir: Path | None = OUT_DIR,
+    formats: tuple[str, ...] = ("pdf",),
+    close: bool = True,
+) -> dict[str, plt.Figure]:
+    """Generate the 9 core EDA figures using a single shared DataFrame."""
+    figs: dict[str, plt.Figure] = {}
+    figs.update(make_cohorte_y_mapa(df, out_dir=out_dir, formats=formats, close=close))
+    figs.update(make_cobertura_y_horas(df, out_dir=out_dir, formats=formats, close=close))
+    figs.update(make_distribucion_y_rendimiento(df, out_dir=out_dir, formats=formats, close=close))
+    figs.update(make_estacionalidad_y_dependencia(df, out_dir=out_dir, formats=formats, close=close))
+    figs.update(make_clima(df, out_dir=out_dir, formats=formats, close=close))
+    return figs
 
 
 def main() -> None:
+    matplotlib.use("Agg")
     parser = argparse.ArgumentParser(description="Genera las 9 figuras EDA en español para SM-CFHR.")
     parser.add_argument("--base-csv", type=Path, default=DEFAULT_BASE)
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--formats", nargs="+", default=["pdf"])
     args = parser.parse_args()
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(args.base_csv, parse_dates=["date"])
-    make_cohorte_y_mapa(df)
-    make_cobertura_y_horas(df)
-    make_distribucion_y_rendimiento(df)
-    make_estacionalidad_y_dependencia(df)
-    make_clima(df)
-    print("Generated 9 Spanish EDA PDFs in", OUT_DIR)
+    generate_all_eda_figures(df, out_dir=args.out_dir, formats=tuple(args.formats), close=True)
+    print(f"Generated 9 Spanish EDA figures ({', '.join(args.formats)}) in", args.out_dir)
 
 
 if __name__ == "__main__":
