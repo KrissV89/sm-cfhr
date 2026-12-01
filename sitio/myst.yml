@@ -1,0 +1,27 @@
+# Sitio del proyecto SM-CFHR (Jupyter Book 2 / mystmd). Solo contiene SM-CFHR.
+#   bash preparar.sh && jupyter-book build --html
+version: 1
+project:
+  id: sm-cfhr-sitio
+  title: "SM-CFHR: pronóstico fotovoltaico con regresor Huber estructurado y monótono en factor de capacidad"
+  subject: Machine Learning, proyecto final
+  description: Presentación, análisis exploratorio, modelos de referencia y propuesta SM-CFHR sobre 17 centrales solares colombianas.
+  authors:
+    - name: Enmanuel David Diaz Molinares
+      affiliations:
+        - Departamento de Matemáticas y Ciencia de Datos, Programa de Ciencia de Datos, Universidad del Norte, Barranquilla, Colombia
+  github: https://github.com/KrissV89/sm-cfhr
+  license: PolyForm-Noncommercial-1.0.0
+  exclude:
+    - README.md
+  toc:
+    - file: intro.md
+    - file: 01_modelo.md
+    - file: 01_analisis_exploratorio_datos.ipynb
+    - file: evaluacion_cientifica_ashr_oof.ipynb
+    - file: auditoria_inferencia_estadistica.ipynb
+    - file: 05_limitaciones_reproducibilidad.md
+site:
+  template: book-theme
+  options:
+    hide_footer_links: false
