@@ -1,8 +1,3 @@
----
-title: Modelo propuesto
-short_title: Modelo propuesto
----
-
 # Modelo propuesto: SM-CFHR
 
 ## Formulación

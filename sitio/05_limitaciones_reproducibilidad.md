@@ -1,8 +1,3 @@
----
-title: Limitaciones y reproducibilidad
-short_title: Limitaciones
----
-
 # Limitaciones y reproducibilidad
 
 ## Limitaciones
