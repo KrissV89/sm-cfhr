@@ -1,24 +1,18 @@
 # SM-CFHR: pronóstico fotovoltaico
 
-**SM-CFHR** (*Structured Monotone Capacity-Factor Huber Regressor*) es un regresor lineal convexo, implementado solo con NumPy y SciPy, para pronosticar la generación de **17 centrales solares colombianas** (7 zonas espaciales, enero de 2024 a octubre de 2026, capacidades netas entre 9,8 y 388,0 MW). Este sitio reúne el proyecto completo en cuatro partes.
+SM-CFHR (*Structured Monotone Capacity-Factor Huber Regressor*) es un regresor lineal convexo, implementado solo con NumPy y SciPy, que pronostica la generación de 17 centrales solares colombianas agrupadas en 7 zonas espaciales. Los datos van de enero de 2024 a octubre de 2026 y las capacidades netas, de 9,8 a 388,0 MW. Este sitio recoge el modelo propuesto, el análisis exploratorio de los datos, la evaluación frente a los modelos de referencia y la auditoría de la inferencia estadística.
 
-:::{note} Cómo leer este sitio
-1. **Modelo propuesto** (este capítulo y el siguiente): problema, formulación y qué se compara.
-2. **Análisis exploratorio:** los datos, su calidad y su estructura.
-3. **Evaluación de los modelos probados y de SM-CFHR:** 28 configuraciones frente a 22 modelos de referencia.
-4. **Auditoría de la inferencia estadística:** qué se puede y qué no se puede afirmar.
-:::
+## Problema
 
-## El problema
+Se pronostica la generación diaria a un día ($D+1$) y a horizontes de 7 a 28 días. La evaluación distingue dos regímenes: transferencia espaciotemporal (`ET`), que deja fuera un grupo de plantas, y pronóstico intraplanta (`IP`). Cada régimen se prueba con y sin variables meteorológicas (Open-Meteo y NOAA GEFSv12) y con tres estrategias de pronóstico: $D+1$, recursiva y directa acumulada.
 
-Se pronostica la generación diaria a un día ($D+1$) y a horizontes subestacionales (7 a 28 días). Se evalúan dos regímenes: **transferencia espaciotemporal** (`ET`, dejando fuera un grupo de plantas) y **pronóstico intraplanta** (`IP`), con y sin variables meteorológicas (Open-Meteo y NOAA GEFSv12), y con tres estrategias: $D+1$, recursiva y directa acumulada.
+## Resultados congelados
 
-## Hallazgos principales (resultados congelados)
+- Frente a las referencias en energía bruta, `SM-CFHR-Fixed` ($B=0$) obtiene un rango medio de 2,93 sobre 23 en $\mathrm{MAE}_{\mathrm{macro}}$ y gana en 18 de 28 escenarios frente a `Mejor_Bib`. Esta comparación es descriptiva.
+- La inferencia es retrospectiva y se hizo sobre las predicciones fuera de muestra congeladas. Tras la corrección de Holm hay diferencias significativas en los 5 escenarios espaciotemporales con clima, y ninguna en los escenarios intraplanta ni en los que no usan clima.
+- La configuración fija supera a la optimizada con Optuna en 19 de 28 escenarios y cuesta unas 59 veces menos en tiempo de cómputo.
 
-- Frente a las referencias en energía bruta, `SM-CFHR-Fixed` ($B=0$) tiene rango medio 2,93 de 23 en $\mathrm{MAE}_{\mathrm{macro}}$ y gana de forma descriptiva en 18 de 28 escenarios frente a `Mejor_Bib`.
-- La inferencia es **retrospectiva**: sobre las predicciones fuera de muestra congeladas hay diferencias significativas tras Holm en los 5 escenarios espaciotemporales con clima, y ninguna en intraplanta ni sin clima.
-- La configuración fija supera a la optimizada con Optuna en 19 de 28 escenarios, con un coste computacional unas 59 veces menor.
-- El aporte sólido es la normalización por capacidad, el marco multihorizonte sin fuga y la inferencia alineada con la métrica macro. No se afirma superioridad algorítmica frente a los lineales regularizados en factor de capacidad (véase el capítulo de limitaciones).
+Lo que estos resultados respaldan es la normalización por capacidad, el marco multihorizonte sin fuga de información y la inferencia alineada con la métrica macro. No respaldan una superioridad del algoritmo frente a los modelos lineales regularizados en factor de capacidad, porque las 22 referencias trabajaron en energía bruta (véase [Limitaciones y reproducibilidad](05_limitaciones_reproducibilidad.md)).
 
 ## Recursos
 

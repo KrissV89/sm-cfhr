@@ -17,11 +17,9 @@ $$
 
 ## Qué se compara
 
-Se evalúan 28 configuraciones (régimen × meteorología × estrategia × horizonte) frente a **22 modelos de referencia** en energía bruta (kWh). La validación es cruzada, causal y anidada, sin fuga de información del futuro.
+Se evalúan 28 configuraciones (régimen, meteorología, estrategia y horizonte) frente a 22 modelos de referencia que operan en energía bruta (kWh). La validación cruzada es causal y anidada, de modo que ninguna fila de entrenamiento usa información posterior al origen del pronóstico.
 
-## Dos versiones del propio modelo
+## Versiones del modelo
 
 - `SM-CFHR-Fixed` ($B=0$): hiperparámetros fijados de antemano.
-- `SM-CFHR-HPO` ($B=25$ ensayos de Optuna TPE).
-
-Los capítulos siguientes muestran los datos, la evaluación completa y la auditoría estadística.
+- `SM-CFHR-HPO` ($B=25$): hiperparámetros elegidos con 25 ensayos de Optuna TPE.
