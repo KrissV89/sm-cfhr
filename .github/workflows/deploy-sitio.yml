@@ -23,18 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Instalar Jupyter Book 2
-        run: pip install "jupyter-book>=2,<3"
+      - name: Instalar Jupyter Book 1
+        run: pip install "jupyter-book>=0.15,<2"
       - name: Construir el sitio (los cuadernos ya traen sus salidas; no se ejecutan)
         working-directory: sitio
-        env:
-          BASE_URL: /sm-cfhr
         run: |
           bash preparar.sh
-          jupyter-book build --html
+          jupyter-book build .
           test -f _build/html/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

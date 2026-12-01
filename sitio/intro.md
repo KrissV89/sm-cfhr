@@ -1,9 +1,4 @@
----
-title: Presentación del proyecto
-short_title: Presentación
----
-
-# SM-CFHR: pronóstico fotovoltaico con regresor Huber estructurado y monótono en factor de capacidad
+# SM-CFHR: pronóstico fotovoltaico
 
 **SM-CFHR** (*Structured Monotone Capacity-Factor Huber Regressor*) es un regresor lineal convexo, implementado solo con NumPy y SciPy, para pronosticar la generación de **17 centrales solares colombianas** (7 zonas espaciales, enero de 2024 a octubre de 2026, capacidades netas entre 9,8 y 388,0 MW). Este sitio reúne el proyecto completo en cuatro partes.
 

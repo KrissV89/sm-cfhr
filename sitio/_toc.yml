@@ -1,0 +1,14 @@
+format: jb-book
+root: intro
+title: Presentación del proyecto
+chapters:
+  - file: 01_modelo
+    title: Modelo propuesto
+  - file: 01_analisis_exploratorio_datos
+    title: Análisis exploratorio de datos
+  - file: evaluacion_cientifica_ashr_oof
+    title: Evaluación de los modelos
+  - file: auditoria_inferencia_estadistica
+    title: Auditoría estadística
+  - file: 05_limitaciones_reproducibilidad
+    title: Limitaciones y reproducibilidad
