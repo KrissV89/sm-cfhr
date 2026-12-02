@@ -47,7 +47,7 @@ python -m pytest tests/test_adaptive_structured_huber.py tests/test_selector_ash
 
 Resultado: **39 passed, 0 failed** (14 warnings de `pyparsing`/`matplotlib`). Incluye las pruebas del CI y las cuatro editoriales.
 
-**CI (`SM-CFHR Verification`):** fallaba en `main` y en este PR por `ModuleNotFoundError: psutil` (usado en `src/sm_cfhr/persistence.py` y `parallel/`, no declarado). Tras declarar `psutil`, el CI mostró otra dependencia ausente (`xgboost`, usado por `scripts/evaluacion/produccion_multihorizonte.py` en `test_bloqueadores_v1_1.py`). Ambas se declararon en `pyproject.toml` (`xgboost` en el extra `dev`) y en los dos `requirements`. El resultado en GitHub se comprueba tras el push.
+**CI (`SM-CFHR Verification`):** fallaba en `main` y en este PR por `ModuleNotFoundError: psutil` (usado en `src/sm_cfhr/persistence.py` y `parallel/`, no declarado). Tras declarar `psutil`, el CI mostró otra dependencia ausente (`xgboost`, usado por `scripts/evaluacion/produccion_multihorizonte.py` en `test_bloqueadores_v1_1.py`). Ambas se declararon en `pyproject.toml` (`xgboost` en el extra `dev`) y en los dos `requirements`. Con ambas, el CI llega a `test_bloqueadores_v1_1.py` y **sigue fallando** en `test_blocker_b_*` y `test_blocker_c_*`: leen archivos de datos (un ZIP) que no están en el repositorio público. Con los datos locales las 39 pruebas pasan. Queda pendiente decidir si el CI se limita a las pruebas que no requieren datos externos; el workflow de Pages es independiente y no depende de este CI.
 
 ## 6. Resultado de compilación del Jupyter Book
 
@@ -64,8 +64,9 @@ Ejecutado en `sitio/` con `bash preparar.sh && jupyter-book build .` usando `Jup
 ## 8. Acciones administrativas pendientes
 
 1. Revisar y aprobar el Pull Request de `docs/cierre-editorial-sitio` hacia `main` (sin merge automático).
-2. En GitHub: **Settings → Pages → Source: GitHub Actions** (requiere permisos de administrador del repositorio).
-3. Verificar la primera ejecución del workflow *Desplegar sitio SM-CFHR en GitHub Pages* tras el merge y comprobar `https://krissv89.github.io/sm-cfhr/`.
+2. Decidir qué pruebas ejecuta el CI sin los datos externos (ver sección 5).
+3. En GitHub: **Settings → Pages → Source: GitHub Actions** (requiere permisos de administrador del repositorio).
+4. Verificar la primera ejecución del workflow *Desplegar sitio SM-CFHR en GitHub Pages* tras el merge y comprobar `https://krissv89.github.io/sm-cfhr/`.
 
 ## 9. Limitaciones que siguen abiertas
 
