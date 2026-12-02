@@ -13,6 +13,7 @@ def slug(s): return re.sub(r"\s+", "-", re.sub(r"[^\w\- ]", "", urllib.parse.unq
 # (carpeta de origen, nombre, título en el menú)
 CUADERNOS = [
     ("actuales", "01_analisis_exploratorio_datos", "Análisis exploratorio de datos"),
+    ("actuales", "02_entrenamiento_y_protocolo_oof", "Entrenamiento y protocolo experimental"),
     ("actuales", "evaluacion_cientifica_ashr_oof", "Evaluación de los modelos"),
     ("experimentos", "37_benchmark_espaciotemporal_con_meteorologia", "Benchmark D+1: espaciotemporal con clima"),
     ("experimentos", "38_benchmark_espaciotemporal_sin_meteorologia", "Benchmark D+1: espaciotemporal sin clima"),

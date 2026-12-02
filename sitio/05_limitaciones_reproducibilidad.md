@@ -24,7 +24,7 @@ python -m sm_cfhr.cli report
 
 ## Cuadernos y scripts de entrenamiento
 
-- **Cuadernos principales (Nivel A):** en [`notebooks/actuales/`](https://github.com/KrissV89/sm-cfhr/tree/main/notebooks/actuales) (`01_analisis_exploratorio_datos.ipynb`, `evaluacion_cientifica_ashr_oof.ipynb` y `auditoria_inferencia_estadistica.ipynb`).
+- **Cuadernos principales (Nivel A):** en [`notebooks/actuales/`](https://github.com/KrissV89/sm-cfhr/tree/main/notebooks/actuales) (`01_analisis_exploratorio_datos.ipynb`, `02_entrenamiento_y_protocolo_oof.ipynb`, `evaluacion_cientifica_ashr_oof.ipynb` y `auditoria_inferencia_estadistica.ipynb`).
 - **Cuadernos originales del benchmark $D+1$ (`37`–`42`):** en [`notebooks/experimentos/`](https://github.com/KrissV89/sm-cfhr/tree/main/notebooks/experimentos), conservados con sus salidas ejecutadas para las 22 referencias en $D+1$.
 - **Entrenamientos multihorizonte y OOF completos:** los 24 escenarios multihorizonte de referencia y la evaluación OOF completa de `SM-CFHR` (`Fixed` y `HPO`) se ejecutaron mediante scripts Python dedicados (`scripts/evaluacion/produccion_multihorizonte*.py`, `scripts/ejecutar_oof_paralelo.py` y `scripts/evaluacion/ejecutar_revision_independiente_v2.py`).
 
