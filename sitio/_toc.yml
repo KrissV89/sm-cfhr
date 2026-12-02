@@ -8,6 +8,13 @@ chapters:
     title: Análisis exploratorio de datos
   - file: evaluacion_cientifica_ashr_oof
     title: Evaluación de los modelos
+    sections:
+      - file: 37_benchmark_espaciotemporal_con_meteorologia
+      - file: 38_benchmark_espaciotemporal_sin_meteorologia
+      - file: 39_benchmark_intraplanta_con_meteorologia
+      - file: 40_benchmark_intraplanta_sin_meteorologia
+      - file: 41_analisis_consolidado_benchmark_produccion
+      - file: 42_comparacion_ganadores_significancia
   - file: auditoria_inferencia_estadistica
     title: Auditoría estadística
   - file: 05_limitaciones_reproducibilidad
