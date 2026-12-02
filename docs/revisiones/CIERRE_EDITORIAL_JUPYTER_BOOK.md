@@ -32,17 +32,22 @@ Se partió de la rama `origin/feat/sitio-notebook-pages` (`f5d05e4`, derivada de
 
 - Se aplicaron los criterios de A17 y G-Editorial (AICHATBOTSPENDEJOS v1.16) manteniendo la terminología técnica legítima (pérdida de Huber, MAD, varianza HAC, factor de capacidad, inferencia retrospectiva, bootstrap estacionario).
 - Se verificó la separación documental: `sitio/` expone únicamente SM-CFHR; `book/` y `dashboard/` quedan documentados como material histórico de K1/W1 (Nivel C en `docs/README.md`).
-- **Dashboard:** el directorio `dashboard/` del repositorio corresponde a la aplicación Dash heredada del Entregable 2/3 (K1/W1), que ya presenta p-valores ajustados por Holm (`DM-HLN p Holm`, `GW p Holm`, `Wilcoxon p Holm`) en `dashboard/pages/modelos.py`. El dashboard definitivo de SM-CFHR reside en un despliegue externo (`https://dashboard-sm-cfhr.vercel.app/`) cuyo código fuente no forma parte de este repositorio.
+- **Dashboard definitivo** (`https://dashboard-sm-cfhr.vercel.app/`, repositorio aparte `BuggedSpaceman/dashboard-sm-cfhr`; el `dashboard/` de este repositorio es la aplicación Dash heredada de K1/W1). La tabla de 28 escenarios no mostraba p-valores. Se añadieron las columnas «p Holm vs Bib.» y «p Holm vs MM30» a partir de `resultados/evaluacion_ashr_oof/inferencia/tabla_inferencia.csv` (v2.0.0, ya calculada; idéntica a la copia de `inferencia_revision_independiente_v2/01_referencia_original`), unidas por (`escenario`, `referencia`) y sin recalcular nada. Las 28 claves y los 28 `Mejor_Bib` coinciden con los del dashboard.
+  - Resultado por contraste (56 = 28 × 2): 7 significativos tras Holm, 17 no significativos, 4 nominales que no sobreviven a Holm y 28 **«No evaluado»** (`T_eff` < 30, sin contraste válido; el `p_holm = 1` del CSV en esos casos no se muestra).
+  - Holm se aplica sobre los 56 contrastes de esa tabla; el «252» del dashboard corresponde a otra familia (todas las bibliotecas) y no se mezcló.
+  - Cambio hecho en la rama local `feat/pvalores-escenarios` del repositorio del dashboard (`tools/build_data.py`, `js/app.js`, `index.html`, `data/fuente/39_*.csv`, JSON regenerado). **No se publicó**: es un repositorio ajeno y requiere push y revisión de su propietario. No se verificó visualmente en navegador (la extensión no estaba conectada); sí `node --check`, regeneración de datos y formato de celdas sobre los datos reales.
 
 ## 5. Pruebas ejecutadas
 
 Comando ejecutado en `solarpv-eda` (`Python 3.11.15`):
 
 ```bash
-python -m pytest tests/test_notebook_editorial_integrity.py tests/test_notebook_audit_fixes.py tests/test_eda_reconstructed.py tests/test_auditoria_inferencia_v2.py -v
+python -m pytest tests/test_adaptive_structured_huber.py tests/test_selector_ashr_v2.py tests/test_bloqueadores_v1_1.py tests/test_notebook_editorial_integrity.py tests/test_notebook_audit_fixes.py tests/test_eda_reconstructed.py tests/test_auditoria_inferencia_v2.py -q
 ```
 
-Resultado tras la edición final: **18 passed, 0 failed** (14 warnings de `pyparsing`/`matplotlib`).
+Resultado: **39 passed, 0 failed** (14 warnings de `pyparsing`/`matplotlib`). Incluye las pruebas del CI y las cuatro editoriales.
+
+**CI (`SM-CFHR Verification`):** fallaba en `main` y en este PR por `ModuleNotFoundError: psutil` (usado en `src/sm_cfhr/persistence.py` y `parallel/`, no declarado). Se declaró `psutil` en `pyproject.toml` y en los dos `requirements`. El resultado en GitHub se comprueba tras el push.
 
 ## 6. Resultado de compilación del Jupyter Book
 
