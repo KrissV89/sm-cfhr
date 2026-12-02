@@ -1,7 +1,7 @@
 # Jupyter Book 1 (Sphinx), mismo formato que el sitio del curso. Solo contiene SM-CFHR.
 #   bash preparar.sh && jupyter-book build .
 title: SM-CFHR
-author: Enmanuel David Diaz Molinares
+author: Jesús David Arévalo Montilla y Enmanuel David Diaz Molinares
 logo: ""
 
 execute:

@@ -1,6 +1,6 @@
 # Sitio del proyecto (GitHub Pages)
 
-Libro de Jupyter Book 2 que contiene solo SM-CFHR: presentación, EDA, evaluación de los modelos probados y la propuesta, y auditoría estadística.
+Libro de Jupyter Book 1 (`sphinx_book_theme`) dedicado exclusivamente a SM-CFHR: presentación, modelo propuesto, EDA, evaluación de los modelos, auditoría estadística y limitaciones.
 
 ```bash
 pip install "jupyter-book>=0.15,<2"

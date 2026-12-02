@@ -1,22 +1,24 @@
 # Limitaciones y reproducibilidad
 
-## Limitaciones
+## Limitaciones del estudio
 
-- Las 22 referencias operaron en energía bruta (kWh), así que no se separa el efecto de la normalización por capacidad del efecto del algoritmo.
-- Cohorte única de 17 centrales fotovoltaicas colombianas ($G=7$ conglomerados espaciales).
-- Se reutilizó el panel histórico de enero de 2024 a octubre de 2026; falta validación prospectiva independiente.
-- En `ET`, la central evaluada aporta su historial causal previo (`cf30`, `cf7`, `cf1`), por lo que no equivale a predicción *zero-shot*.
-- La pérdida de Huber no protege frente a puntos de apalancamiento en las covariables.
-- Los intervalos conformes temporales subcubren bajo deriva entre bloques (83,24 % para un nominal de 90 %).
+- **Diferencia de representación entre pipelines:** las 22 referencias operaron en energía bruta ($\text{kWh}$), por lo que la comparación evalúa sistemas completos sin aislar el efecto de la normalización por capacidad frente al del algoritmo.
+- **Mismo contexto geográfico y dependencia temporal/espacial:** cohorte única de 17 centrales fotovoltaicas colombianas ($G=7$ conglomerados espaciales), sin conjuntos externos no solares; los 28 escenarios comparten plantas y ventanas, por lo que no son independientes.
+- **Reutilización adaptativa del panel y selección retrospectiva:** se reutilizó el panel histórico de enero de 2024 a octubre de 2026 sin validación prospectiva independiente; la inferencia posterior (`v2.0.0`) y la selección *ex post* de `Mejor_Bib` son retrospectivas.
+- **Limitaciones de extrapolación en `ET`:** la central evaluada aporta su historial causal previo al origen (`cf30`, `cf7`, `cf1`), por lo que `ET` no equivale a predicción *zero-shot*.
+- **Restricciones del estimador y cobertura:** la pérdida de Huber no protege frente a puntos de apalancamiento en las covariables, y los intervalos conformes temporales subcubren bajo deriva entre bloques ($83{,}24\%$ para un nominal de $90\%$).
+- **Alcance de las conclusiones:** los resultados no respaldan superioridad algorítmica general; en `DirectoSinClima_IP` el modelo pierde hasta $+24{,}24\%$ frente a referencias locales.
 
 ## Reproducibilidad
 
-- **Nivel A:** reanálisis desde las predicciones fuera de muestra congeladas, sin reentrenar.
-- **Nivel B:** reproducción desde las fuentes primarias (XM, Open-Meteo, NOAA GEFSv12), sujeta a sus licencias. Los datos brutos no se publican en GitHub por términos de redistribución.
+- **Nivel A (reanálisis verificable):** recalcula métricas, tablas e inferencia desde las predicciones fuera de muestra congeladas en `resultados/evaluacion_ashr_oof/`, sin reentrenar modelos.
+- **Nivel B (reproducción completa):** parte de las fuentes primarias (XM, Open-Meteo, NOAA GEFSv12), sujeta a sus licencias. Los datos brutos y los 28 CSV de referencia no se publican en GitHub por términos de redistribución y tamaño, por lo que cualquier usuario externo sin acceso local a esos archivos solo puede ejecutar el Nivel A y las pruebas unitarias.
 
 ```bash
 git clone https://github.com/KrissV89/sm-cfhr.git
+cd sm-cfhr
 python -m pip install -r requirements-lock.txt
+python -m pip install -e . --no-build-isolation --no-deps
 python -m sm_cfhr.cli report
 ```
 
