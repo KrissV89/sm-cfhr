@@ -26,7 +26,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "xgboost>=2.0"]
 parquet = ["pyarrow>=15.0"]
 
 [project.scripts]

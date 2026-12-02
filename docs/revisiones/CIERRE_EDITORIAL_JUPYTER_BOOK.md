@@ -47,7 +47,7 @@ python -m pytest tests/test_adaptive_structured_huber.py tests/test_selector_ash
 
 Resultado: **39 passed, 0 failed** (14 warnings de `pyparsing`/`matplotlib`). Incluye las pruebas del CI y las cuatro editoriales.
 
-**CI (`SM-CFHR Verification`):** fallaba en `main` y en este PR por `ModuleNotFoundError: psutil` (usado en `src/sm_cfhr/persistence.py` y `parallel/`, no declarado). Se declaró `psutil` en `pyproject.toml` y en los dos `requirements`. El resultado en GitHub se comprueba tras el push.
+**CI (`SM-CFHR Verification`):** fallaba en `main` y en este PR por `ModuleNotFoundError: psutil` (usado en `src/sm_cfhr/persistence.py` y `parallel/`, no declarado). Tras declarar `psutil`, el CI mostró otra dependencia ausente (`xgboost`, usado por `scripts/evaluacion/produccion_multihorizonte.py` en `test_bloqueadores_v1_1.py`). Ambas se declararon en `pyproject.toml` (`xgboost` en el extra `dev`) y en los dos `requirements`. El resultado en GitHub se comprueba tras el push.
 
 ## 6. Resultado de compilación del Jupyter Book
 
