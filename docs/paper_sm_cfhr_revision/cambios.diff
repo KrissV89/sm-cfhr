@@ -11,7 +11,7 @@ diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg'
  \begin{table}[!htbp]
  \centering
 Only in paper_sm_cfhr_revision: CAMBIOS.md
-Only in paper_sm_cfhr_revision: CLAUDE.md
+Only in paper_sm_cfhr_revision: CONTEXTO_REVISION.md
 Only in paper_sm_cfhr_revision: LEEME.md
 diff -ru '--exclude=*.pdf' '--exclude=*.aux' '--exclude=*.bbl' '--exclude=*.blg' '--exclude=*.log' '--exclude=*.out' '--exclude=*.sh' '--exclude=data_snapshot' '--exclude=__pycache__' '--exclude=cambios.diff' paper_sm_cfhr/main.tex paper_sm_cfhr_revision/main.tex
 --- paper_sm_cfhr/main.tex	2026-11-29 11:49:46.721487891 -0500

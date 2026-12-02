@@ -1,14 +1,14 @@
 # Léeme primero: revisión del paper según la guía del profesor
 
-**Para Enma y para su agente de IA.** Esta carpeta es una **copia de trabajo** de `docs/paper_sm_cfhr/` con cambios para cumplir el formato que dio el profesor (resumen, introducción, metodología y figuras). **El paper oficial no se modificó.** Nada se integra hasta que ambos autores lo aprueben.
+Esta carpeta es una **copia de trabajo** de `docs/paper_sm_cfhr/` con cambios para cumplir el formato que dio el profesor (resumen, introducción, metodología y figuras). **El paper oficial no se modificó.** Nada se integra hasta que ambos autores lo aprueben.
 
-Hecho por Jesús con Claude Code. Ramas en GitHub: `docs/revision-estilo` (10 correcciones de estilo, base) y `docs/revision-guia-profesor` (esta carpeta, sale de la anterior). No hay PR abierto.
+Preparado por Jesús. Ramas en GitHub: `docs/revision-estilo` (10 correcciones de estilo, base) y `docs/revision-guia-profesor` (esta carpeta, sale de la anterior). No hay PR abierto.
 
 ## Qué abrir y en qué orden (≈ 15 minutos)
 1. **`main.pdf`**: el paper con los cambios (30 páginas; el original tiene 26). Lo que está en **rojo** es un pendiente. Hay una marca.
 2. **`CAMBIOS.md`**: qué se cambió, por qué, qué falta y qué hay que validar contigo (secciones 1 a 3 y 6).
 3. **`cambios.diff`**: el diff completo contra el paper original, solo texto y scripts.
-4. **`CLAUDE.md`**: lo mismo, escrito para tu agente. Si abres Claude Code en esta carpeta, lo lee solo.
+4. **`CONTEXTO_REVISION.md`**: alcance científico, cambios aplicados y lista de pendientes.
 
 ## Qué cambió, en cinco líneas
 - **Resumen** reescrito en lenguaje llano, con el vacío de la literatura y el aporte (≈ 260 palabras, antes 317).
@@ -26,14 +26,6 @@ Hecho por Jesús con Claude Code. Ramas en GitHub: `docs/revision-estilo` (10 co
 5. **Validar las afirmaciones de originalidad** (vacíos y novedad de la introducción) contra `INFORME_AUDITORIA_BIBLIOGRAFICA_ORIGINALIDAD.md`.
 6. **Decidir** si hay límite de páginas (el paper creció 4) y qué hacer con la contradicción de la guía (3 500 palabras en la p. 1 y 2 500 en su lista de verificación). Candidatos a recortar en `CAMBIOS.md`.
 
-## Trabajar con tu agente de IA
-```bash
-cd docs/paper_sm_cfhr_revision
-claude
-```
-Primer mensaje sugerido:
-> Lee `CLAUDE.md`, `LEEME.md` y `CAMBIOS.md` de esta carpeta. Ayúdame a (1) regenerar con `scripts/figstyle.py` las tres figuras de EDA del texto principal usando mis datos, (2) resolver la marca `\revisar` de xgboost, (3) recompilar `main.tex` y `suplemento.tex` y verificar que no queden `??`, citas rotas ni figuras que pisen el número de página. No hagas commit ni push.
-
 ## Compilar
 Con tu LaTeX o con Overleaf (subir la carpeta completa): `pdflatex → bibtex → pdflatex → pdflatex` sobre `main.tex` y sobre `suplemento.tex`. Clase `sn-jnl` incluida; necesita `babel-spanish` y `ncctools`. `compilar.sh` y `latexmk` son del Linux de Jesús; no los uses. Comprobación esperada: 0 errores, 0 `??`, 0 citas indefinidas.
 
@@ -48,7 +40,7 @@ cp $R/figures/{fig_sm_cfhr_arquitectura,fig_res_oof_rankings_y_fixed_hpo,fig_hub
 cp $R/scripts/{figstyle.py,generate_conceptual_figures.py,generate_oof_figures.py} $O/scripts/
 cp -r $R/scripts/data_snapshot $O/scripts/
 ```
-Después: recompilar los PDF en `docs/paper_sm_cfhr/`, borrar la macro `\revisar`, actualizar el número de páginas en `docs/paper_sm_cfhr/README.md` y abrir el PR. No copies `CLAUDE.md`, `CAMBIOS.md`, `cambios.diff` ni `compilar.sh`.
+Después: recompilar los PDF en `docs/paper_sm_cfhr/`, borrar la macro `\revisar`, actualizar el número de páginas en `docs/paper_sm_cfhr/README.md` y abrir el PR. No copies `CONTEXTO_REVISION.md`, `CAMBIOS.md`, `cambios.diff` ni `compilar.sh`.
 
 ## Límites de esta revisión
 - Los PDF de esta carpeta se compilaron en Linux con TeX Live 2026; las fuentes pueden verse distintas a las de tu entorno.

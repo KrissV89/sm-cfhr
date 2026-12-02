@@ -1,6 +1,6 @@
-# Contexto para el agente: revisión del paper según la guía del profesor
+# Contexto de la revisión del paper según la guía del profesor
 
-Léelo completo antes de tocar nada en esta carpeta. Orden de lectura: este archivo → `LEEME.md` (guía humana, con el prompt de arranque y los comandos para integrar al paper oficial) → `CAMBIOS.md` (detalle de cada cambio, validaciones pendientes y revisión de AI slop) → `cambios.diff` (diff contra el original).
+Léelo completo antes de tocar nada en esta carpeta. Orden de lectura: este archivo → `LEEME.md` (guía de revisión y comandos para integrar al paper oficial) → `CAMBIOS.md` (detalle de cada cambio, validaciones pendientes y revisión de AI slop) → `cambios.diff` (diff contra el original).
 
 ## Qué es esto
 `docs/paper_sm_cfhr_revision/` es una **copia de trabajo** de `docs/paper_sm_cfhr/` (estado de la rama `docs/revision-estilo`) con modificaciones para cumplir el formato que dio el profesor de Seminario de Profundización 2:
