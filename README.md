@@ -2,6 +2,7 @@
 
 > **Marco reproducible para pronóstico fotovoltaico diario ($D+1$) y subestacional ($7$--$28$ días) multi-planta y multi-horizonte, con validación cruzada causal anidada, formalización en Lean~4 y evaluación estadística reconciliada.**
 
+**Jupyter Book SM-CFHR (GitHub Pages):** <https://krissv89.github.io/sm-cfhr/> (fuente en [`sitio/`](sitio/); [`book/`](book/) conserva el libro histórico de K1/W1).  
 **Dashboard definitivo (resultados interactivos y presentación):** <https://dashboard-sm-cfhr.vercel.app/>
 
 ---

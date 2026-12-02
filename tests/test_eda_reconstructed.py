@@ -106,7 +106,7 @@ def test_executed_eda_notebooks_and_editorial_integrity() -> None:
 
         full_text = _collect_text(nb)
         low_text = full_text.lower()
-        assert "notebook reconstruido" in low_text
+        assert "notebook reconstruido" in low_text or "cuaderno reconstruido" in low_text
         for idx in range(1, 19):
             assert f"## {idx}." in full_text, f"Missing section {idx} in {nb_path.name}"
         for pat in FORBIDDEN_PATTERNS:

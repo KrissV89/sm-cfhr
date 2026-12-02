@@ -26,7 +26,7 @@ def build_notebook() -> nbf.NotebookNode:
     cells = []
 
     cells.append(md("""
-# Auditoría Independiente, Reconciliación de Estimandos y Corrección Estadística (v2) — SM-CFHR
+# Auditoría Independiente, Reconciliación de Estimandos y Corrección Estadística (v2) de SM-CFHR
 
 **Propósito:** Reconciliar el estimando del ranking (`MAE_macro` por planta) con la inferencia estadística (`DM-HLN-HAC`, bootstrap sincronizado, `SPA` y `MCS`), documentar la política de casos degenerados, explicar las divergencias frente a `arch 8.0.0`, incorporar el verdadero `MAE_CF_macro` con capacidad instalada variante en el tiempo y presentar análisis exploratorios P2 sobre las predicciones OOF congeladas (`28` escenarios, `14,625` unidades por variante), **sin reentrenar modelos ni alterar `resultados/evaluacion_ashr_oof/`**.
 
@@ -166,7 +166,7 @@ for fig_name in [
 ## 5. Síntesis de conclusiones verificables
 
 1. **Correspondencia métrica–inferencia:** Con `z_t^macro` y bootstrap sincronizado por bloques temporales, todas las pruebas contrastan el mismo estimando `MAE_macro` que el ranking principal.
-2. **Evidencia confirmatoria vs. exploratoria:** La ventaja estadísticamente robusta tras Holm se concentra en **ET + Clima** (`5/28` escenarios sobre `MAE_macro`, todos con $T_{\\mathrm{eff}} \\ge 30.82$), mientras que en **Intraplanta** y especialmente en **`DirectoSinClima_intraplanta`** SM-CFHR pierde competitividad frente a `k-NN` y `BayesianRidge`.
+2. **Evidencia confirmatoria vs. exploratoria:** La ventaja que se mantiene tras Holm se concentra en **ET + Clima** (`5/28` escenarios sobre `MAE_macro`, todos con $T_{\\mathrm{eff}} \\ge 30.82$), mientras que en **Intraplanta** y especialmente en **`DirectoSinClima_intraplanta`** SM-CFHR pierde competitividad frente a `k-NN` y `BayesianRidge`.
 3. **Transparencia de escala:** Al evaluar en `MAE_CF_macro` adimensional, el desempeño relativo se modera (`16/28` victorias, rango medio `4.00/23`), confirmando que parte de la ventaja en `kWh` proviene del peso de las centrales de mayor capacidad en la cohorte.
 """))
 

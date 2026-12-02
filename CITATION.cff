@@ -5,6 +5,9 @@ type: software
 version: 1.0.3-polyform
 date-released: 2026-11-23
 authors:
+  - family-names: "Arévalo Montilla"
+    given-names: "Jesús David"
+    affiliation: "Departamento de Matemáticas y Ciencia de Datos, Programa de Ciencia de Datos, Universidad del Norte, Barranquilla, Colombia"
   - family-names: "Diaz Molinares"
     given-names: "Enmanuel David"
     affiliation: "Departamento de Matemáticas y Ciencia de Datos, Programa de Ciencia de Datos, Universidad del Norte, Barranquilla, Colombia"
