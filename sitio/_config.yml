@@ -1,0 +1,31 @@
+# Jupyter Book 1 (Sphinx), mismo formato que el sitio del curso. Solo contiene SM-CFHR.
+#   bash preparar.sh && jupyter-book build .
+title: SM-CFHR
+author: Jesús David Arévalo Montilla y Enmanuel David Diaz Molinares
+logo: ""
+
+execute:
+  execute_notebooks: "off"   # los cuadernos ya traen sus salidas
+
+parse:
+  myst_enable_extensions:
+    - amsmath
+    - dollarmath
+    - colon_fence
+    - deflist
+
+sphinx:
+  recursive_update: true
+  config:
+    html_baseurl: https://krissv89.github.io/sm-cfhr/
+    html_theme: sphinx_book_theme
+    myst_heading_anchors: 3
+    suppress_warnings: ["myst.header"]
+    html_theme_options:
+      repository_url: https://github.com/KrissV89/sm-cfhr
+      use_repository_button: true
+      use_edit_page_button: false
+      use_fullscreen_button: true
+    html_context:
+      default_mode: "dark"
+    exclude_patterns: ["README.md", "_build/**", "**/.ipynb_checkpoints/**"]

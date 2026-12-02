@@ -1,10 +1,13 @@
 cff-version: 1.2.0
 message: "Si usa este software o sus resultados, cítelo con estos metadatos."
-title: "Pronóstico D+1 del factor de capacidad de plantas fotovoltaicas colombianas: modelos K1 y W1 y dashboard predictivo"
+title: "SM-CFHR: regresor Huber estructurado y monótono en factor de capacidad para pronóstico fotovoltaico en Colombia"
 type: software
 version: 1.0.3-polyform
 date-released: 2026-11-23
 authors:
+  - family-names: "Arévalo Montilla"
+    given-names: "Jesús David"
+    affiliation: "Departamento de Matemáticas y Ciencia de Datos, Programa de Ciencia de Datos, Universidad del Norte, Barranquilla, Colombia"
   - family-names: "Diaz Molinares"
     given-names: "Enmanuel David"
     affiliation: "Departamento de Matemáticas y Ciencia de Datos, Programa de Ciencia de Datos, Universidad del Norte, Barranquilla, Colombia"
@@ -15,6 +18,6 @@ keywords:
   - energía fotovoltaica
   - factor de capacidad
   - pronóstico del día siguiente
-  - regresión local ponderada
+  - regresión de Huber
+  - restricciones de monotonía
   - scikit-learn
-  - Dash
