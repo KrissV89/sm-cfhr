@@ -8,6 +8,7 @@ Documentos dirigidos a la comunidad científica externa; presentan el problema, 
 - [`docs/paper_sm_cfhr/suplemento.tex`](paper_sm_cfhr/suplemento.tex) y [`suplemento.pdf`](paper_sm_cfhr/suplemento.pdf): material suplementario (demostraciones completas, formalización en Lean 4, inventarios de flota/escenarios/referencias, telemetría computacional y notas técnicas).
 - [`docs/paper_sm_cfhr/sections/`](paper_sm_cfhr/sections/), [`figures/`](paper_sm_cfhr/figures/), [`bibliography/`](paper_sm_cfhr/bibliography/).
 - [`notebooks/actuales/01_analisis_exploratorio_datos.ipynb`](../notebooks/actuales/01_analisis_exploratorio_datos.ipynb): cuaderno reconstruido de análisis exploratorio de datos (EDA).
+- [`notebooks/actuales/02_entrenamiento_y_protocolo_oof.ipynb`](../notebooks/actuales/02_entrenamiento_y_protocolo_oof.ipynb): cuaderno explicativo y de auditoría de algoritmos, protocolo OOF y salidas congeladas de entrenamiento.
 - [`notebooks/actuales/evaluacion_cientifica_ashr_oof.ipynb`](../notebooks/actuales/evaluacion_cientifica_ashr_oof.ipynb): cuaderno científico principal de evaluación fuera de muestra.
 
 ## Nivel B — Documentación técnica y de reproducibilidad

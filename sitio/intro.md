@@ -18,9 +18,10 @@ Estos resultados respaldan la normalización por capacidad, el marco multihorizo
 
 1. [Modelo propuesto](01_modelo.md): formulación matemática, pérdida de Huber, restricciones de monotonía y estrategias de horizonte.
 2. [Análisis exploratorio de datos](01_analisis_exploratorio_datos.ipynb): cobertura, factor de capacidad, anomalías operativas y meteorología de las 17 plantas.
-3. [Evaluación de los modelos](evaluacion_cientifica_ashr_oof.ipynb): resultados fuera de muestra en los 28 escenarios frente a las 22 referencias y comparación Fixed/HPO.
-4. [Auditoría estadística](auditoria_inferencia_estadistica.ipynb): reconciliación de `MAE_macro`, pruebas DM-HLN-HAC, corrección de Holm, SPA y MCS.
-5. [Limitaciones y reproducibilidad](05_limitaciones_reproducibilidad.md): alcance del estudio y niveles de reproducción.
+3. [Entrenamiento y protocolo experimental](02_entrenamiento_y_protocolo_oof.ipynb): algoritmos, validación causal anidada, telemetría de entrenamiento OOF y búsqueda Optuna.
+4. [Evaluación de los modelos](evaluacion_cientifica_ashr_oof.ipynb): resultados fuera de muestra en los 28 escenarios frente a las 22 referencias y comparación Fixed/HPO.
+5. [Auditoría estadística](auditoria_inferencia_estadistica.ipynb): reconciliación de `MAE_macro`, pruebas DM-HLN-HAC, corrección de Holm, SPA y MCS.
+6. [Limitaciones y reproducibilidad](05_limitaciones_reproducibilidad.md): alcance del estudio y niveles de reproducción.
 
 ## Recursos
 

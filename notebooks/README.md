@@ -8,11 +8,12 @@ Este directorio reúne los cuadernos `.ipynb` vigentes y experimentales del proy
 
 ## 1. Cuadernos principales (`actuales/` — Clase A)
 
-Estos **3 cuadernos ejecutados** (junto con las páginas introductorias de presentación y formulación en [`sitio/intro.md`](../sitio/intro.md) y [`sitio/01_modelo.md`](../sitio/01_modelo.md)) conforman el núcleo de la entrega académica y del Jupyter Book publicado en `https://krissv89.github.io/sm-cfhr/`:
+Estos **4 cuadernos ejecutados** (junto con las páginas introductorias de presentación y formulación en [`sitio/intro.md`](../sitio/intro.md) y [`sitio/01_modelo.md`](../sitio/01_modelo.md)) conforman el núcleo de la entrega académica y del Jupyter Book publicado en `https://krissv89.github.io/sm-cfhr/`:
 
 | Cuaderno | Propósito científico | Celdas (md / code) | Salidas | Generador / código asociado |
 |---|---|---:|---|---|
 | [`actuales/01_analisis_exploratorio_datos.ipynb`](actuales/01_analisis_exploratorio_datos.ipynb) | EDA completo de las 17 plantas (`12,756` registros, cobertura, anomalías `horas_xm <= 6`, ampliaciones de capacidad, irradiación, `ACF`, dependencia espacial). | 44 (30 / 14) | 11 PNG | [`scripts/eda/generar_notebook_eda.py`](../scripts/eda/generar_notebook_eda.py), [`src/sm_cfhr/eda.py`](../src/sm_cfhr/eda.py) |
+| [`actuales/02_entrenamiento_y_protocolo_oof.ipynb`](actuales/02_entrenamiento_y_protocolo_oof.ipynb) | Documentación técnica y salidas congeladas del entrenamiento (`SM-CFHR` y 22 referencias), validación causal anidada, telemetría `Fixed` vs `HPO` (`499.75 s` vs `29,550.29 s`), ensayos Optuna y resultados de los 28 escenarios (solo lectura). | 17 (9 / 8) | 10 PNG | [`scripts/evaluacion/generar_notebook_entrenamiento.py`](../scripts/evaluacion/generar_notebook_entrenamiento.py) |
 | [`actuales/evaluacion_cientifica_ashr_oof.ipynb`](actuales/evaluacion_cientifica_ashr_oof.ipynb) | Evaluación definitiva fuera de muestra (OOF) de `SM-CFHR-Fixed` y `SM-CFHR-HPO` en 28 escenarios frente a 22 modelos de referencia (`14,625` unidades/variante), ablaciones, conformidad y limitaciones. | 30 (16 / 14) | 15 PNG | [`scripts/evaluacion/generar_notebook_ashr.py`](../scripts/evaluacion/generar_notebook_ashr.py) |
 | [`actuales/auditoria_inferencia_estadistica.ipynb`](actuales/auditoria_inferencia_estadistica.ipynb) | Auditoría estadística independiente (`v2.0.0`): reconciliación de `MAE_macro`, `DM-HLN-HAC` con blocos disjuntos, Holm, `SPA`/`MCS` (`arch 8.0.0`), `MAE_CF_macro` y sensibilidad `T_eff`. | 9 (5 / 4) | 4 PNG | [`scripts/evaluacion/generar_notebook_auditoria_inferencia.py`](../scripts/evaluacion/generar_notebook_auditoria_inferencia.py) |
 

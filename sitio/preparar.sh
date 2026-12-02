@@ -4,13 +4,14 @@
 # Los originales no se modifican.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-for n in 01_analisis_exploratorio_datos evaluacion_cientifica_ashr_oof auditoria_inferencia_estadistica; do
+for n in 01_analisis_exploratorio_datos 02_entrenamiento_y_protocolo_oof evaluacion_cientifica_ashr_oof auditoria_inferencia_estadistica; do
   cp "../notebooks/actuales/$n.ipynb" .
 done
 python3 - <<'PY'
 import json, re, urllib.parse
 def slug(s): return re.sub(r"\s+", "-", re.sub(r"[^\w\- ]", "", urllib.parse.unquote(s).lower())).strip("-")
 TITULOS = {"01_analisis_exploratorio_datos": "Análisis exploratorio de datos",
+           "02_entrenamiento_y_protocolo_oof": "Entrenamiento y protocolo experimental",
            "evaluacion_cientifica_ashr_oof": "Evaluación de los modelos",
            "auditoria_inferencia_estadistica": "Auditoría estadística"}
 for n in TITULOS:

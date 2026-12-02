@@ -6,6 +6,8 @@ chapters:
     title: Modelo propuesto
   - file: 01_analisis_exploratorio_datos
     title: Análisis exploratorio de datos
+  - file: 02_entrenamiento_y_protocolo_oof
+    title: Entrenamiento y protocolo experimental
   - file: evaluacion_cientifica_ashr_oof
     title: Evaluación de los modelos
   - file: auditoria_inferencia_estadistica
