@@ -3,7 +3,7 @@ name: Desplegar sitio SM-CFHR en GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["sitio/**", "notebooks/actuales/**", ".github/workflows/deploy-sitio.yml"]
+    paths: ["sitio/**", "notebooks/actuales/**", "notebooks/experimentos/**", ".github/workflows/deploy-sitio.yml"]
   workflow_dispatch:
 
 permissions:

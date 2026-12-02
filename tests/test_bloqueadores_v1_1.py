@@ -12,7 +12,7 @@ import pytest
 from sm_cfhr.inference import evaluate_r3_superiority
 from sm_cfhr.persistence import RunCheckpointManager
 from sm_cfhr.pipeline_stages import run_post_oof_stages
-from src.ashr_oof_pipeline.config import find_project_root, load_frozen_config
+from src.ashr_oof_pipeline.config import SCENARIOS_28, find_project_root, load_frozen_config
 from src.ashr_oof_pipeline.oof_runner import (
     _persist_unit_fragment,
     _try_load_unit_fragment,
@@ -26,6 +26,17 @@ from src.ashr_oof_pipeline.optimizacion_hiperparametros import (
 from src.ashr_oof_pipeline.resultados_loader import (
     create_synthetic_oof_fixture,
     load_oof_bundle,
+)
+
+
+# Los CSV de benchmark de resultados/ no se publican en GitHub (tamaño y términos de redistribución de XM).
+# Las pruebas que generan el OOF sintético a partir de ellos se saltan si faltan, y se ejecutan completas
+# en una máquina que los tenga.
+_RAIZ = find_project_root()
+_BENCHMARKS_FALTANTES = [sp.benchmark_relpath for sp in SCENARIOS_28 if not (_RAIZ / sp.benchmark_relpath).exists()]
+requiere_benchmarks_locales = pytest.mark.skipif(
+    bool(_BENCHMARKS_FALTANTES),
+    reason=f"faltan {len(_BENCHMARKS_FALTANTES)} CSV de benchmark en resultados/ (no se publican en GitHub)",
 )
 
 
@@ -81,6 +92,7 @@ def test_blocker_a_et_strict_spatial_disjoint_no_silent_degradation() -> None:
         assert set(groups[tr_idx]).isdisjoint(set(groups[va_idx]))
 
 
+@requiere_benchmarks_locales
 def test_blocker_b_prohibits_synthetic_in_confirmatory(tmp_path: Path) -> None:
     root = find_project_root()
     syn = create_synthetic_oof_fixture(tmp_path / "conf_dir", root=root)
@@ -98,6 +110,7 @@ def test_blocker_b_prohibits_synthetic_in_confirmatory(tmp_path: Path) -> None:
     assert not (syn / "ablaciones" / "tabla_ablaciones.csv").exists()
 
 
+@requiere_benchmarks_locales
 def test_blocker_c_r3_requires_three_calibrated_tests(tmp_path: Path) -> None:
     root = find_project_root()
     syn = create_synthetic_oof_fixture(tmp_path / "r3_dir", root=root)

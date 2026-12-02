@@ -2,7 +2,7 @@
 #   bash preparar.sh && jupyter-book build .
 title: SM-CFHR
 author: Jesús David Arévalo Montilla y Enmanuel David Diaz Molinares
-logo: ""
+logo: logo_uninorte.png
 
 execute:
   execute_notebooks: "off"   # los cuadernos ya traen sus salidas
@@ -20,6 +20,7 @@ sphinx:
     html_baseurl: https://krissv89.github.io/sm-cfhr/
     html_theme: sphinx_book_theme
     myst_heading_anchors: 3
+    nb_render_markdown_format: myst   # las salidas Markdown de las celdas usan MyST, así se renderizan las fórmulas
     suppress_warnings: ["myst.header"]
     html_theme_options:
       repository_url: https://github.com/KrissV89/sm-cfhr
