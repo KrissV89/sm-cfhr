@@ -517,6 +517,16 @@ python scripts/ejecutar_oof_paralelo.py --workers 12 --variante hpo --n-trials 2
         )
     )
 
+    cells.append(nbf.v4.new_markdown_cell(r"""---
+
+## 10. Conclusiones del entrenamiento y del protocolo
+
+1. **Representación:** SM-CFHR se entrena y predice en factor de capacidad. El objetivo y los predictores (`cf30`, `cf7`, `cf1`) se dividen por la capacidad conocida en el origen ($24\,000 \cdot \mathrm{cap}$), y la predicción vuelve a $\text{kWh}$ con esa misma capacidad. Así las `17` plantas, de `9,8` a `388,0` MW, comparten una escala común.
+2. **Sin fuga de información:** la validación interna es causal (embargo de `30` días en $D+1$, $t_{\mathrm{end}} \le t_{\mathrm{val}}$ en multihorizonte y *leave-one-group-out* en `ET`). Las pruebas del repositorio comprueban que corromper la energía o la capacidad posteriores al origen no cambia las predicciones.
+3. **Configuración fija frente a HPO:** `SM-CFHR-Fixed` ($B = 0$) supera a `SM-CFHR-HPO` ($B = 25$ ensayos TPE) en `19/28` escenarios (`14/14` en `ET`) y cuesta unas `59` veces menos (`499,75 s` frente a `29 550,3 s`). La búsqueda de hiperparámetros no compensa su coste en esta cohorte.
+4. **Ejecución completa:** ambas variantes cubren las `14 625` unidades experimentales de los `28` escenarios, sin unidades fallidas, faltantes ni inválidas.
+5. **Límite:** la capacidad del origen se mantiene en todo el horizonte. Tras una ampliación (`6` de las `17` plantas cambian de capacidad en el periodo), el modelo tiende a subestimar la energía hasta que la nueva capacidad entra en el historial."""))
+
     nb.cells = cells
     out_path.parent.mkdir(parents=True, exist_ok=True)
     nbf.write(nb, out_path)

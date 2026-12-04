@@ -163,11 +163,71 @@ for fig_name in [
 """))
 
     cells.append(md("""
-## 5. Síntesis de conclusiones verificables
+## 5. Superioridad por escenario: las tres pruebas
+
+Una ventaja frente a la mejor referencia solo se considera **superioridad demostrada** cuando la confirman las tres pruebas sobre el mismo estimando (`MAE_macro`):
+
+- **DM-HLN + Holm:** SM-CFHR tiene menor error que `Mejor_Bib` y $p_{\\mathrm{Holm}} < 0{,}05$ (Holm dentro de cada familia referencia × suite).
+- **SPA (Hansen):** no se rechaza que ninguna de las 22 referencias supere a SM-CFHR ($p \\ge 0{,}05$).
+- **MCS (Hansen, $\\alpha = 0{,}10$):** SM-CFHR permanece en el conjunto de los mejores entre 23 modelos.
+
+La figura marca en verde la prueba superada y en rojo la no superada; «único» indica que SM-CFHR es el único modelo que sobrevive al MCS.
+"""))
+
+    cells.append(code("""
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+
+_CUR = Path.cwd().resolve()
+ROOT = next(p for p in (_CUR, *_CUR.parents) if (p / "resultados" / "inferencia_revision_independiente_v2").exists())
+REV_DIR = ROOT / "resultados" / "inferencia_revision_independiente_v2"
+rec = pd.read_csv(REV_DIR / "02_estimandos_y_dm_hln" / "reconciliacion_estimandos_28_escenarios.csv")
+spa = pd.read_csv(REV_DIR / "03_spa_y_mcs_reconciliados" / "spa_reconciliacion_28_escenarios.csv")
+mcs = pd.read_csv(REV_DIR / "03_spa_y_mcs_reconciliados" / "mcs_reconciliacion_28_escenarios.csv")
+
+dm = rec[rec["tipo_referencia"] == "Mejor_Bib_Retrospectivo"].set_index("escenario")
+sp = spa[spa["estimando"] == "MAE_macro"].set_index("escenario").loc[dm.index]
+mc = mcs[mcs["estimando"] == "MAE_macro"].set_index("escenario").loc[dm.index]
+en_mcs = mc["ashr_in_mcs23_v2"].astype(str) == "True"
+pruebas = pd.DataFrame({
+    "DM-HLN + Holm": (dm["p_holm_macro_fam"] < 0.05) & (dm["diff_MAE_macro"] < 0),
+    "SPA": sp["p_spa_ASHR_stud_pr_cons"] >= 0.05,
+    "MCS": en_mcs,
+})
+unico = en_mcs & (mc["n_surv_23_v2"] == 1)
+orden = pruebas.assign(n=pruebas.sum(axis=1), et=dm.index.str.contains("espaciotemporal")).sort_values(["n", "et"], ascending=False).index
+pruebas, unico = pruebas.loc[orden], unico.loc[orden]
+
+fig, ax = plt.subplots(figsize=(7.5, 10))
+ax.imshow(pruebas.to_numpy(int), cmap=ListedColormap(["#c0504d", "#4f9a5c"]), aspect="auto", vmin=0, vmax=1)
+ax.set_xticks(range(3), ["DM-HLN + Holm\\n(mejor que Mejor_Bib)", "SPA\\n(ninguna referencia mejor)", "MCS α = 0,10\\n(entre los mejores)"])
+ax.xaxis.tick_top()
+ax.set_yticks(range(len(pruebas)), pruebas.index, fontsize=8)
+for i, esc in enumerate(pruebas.index):
+    if unico[esc]:
+        ax.text(2, i, "único", ha="center", va="center", color="white", fontsize=8, fontweight="bold")
+n_todas = int(pruebas.all(axis=1).sum())
+ax.axhline(n_todas - 0.5, color="black", linewidth=1.5)
+ax.set_title(f"SM-CFHR-Fixed supera las tres pruebas en {n_todas} de 28 escenarios (MAE_macro, v2.0.0)", fontsize=10, pad=40)
+plt.tight_layout()
+plt.show()
+
+print("Escenarios que superan las tres pruebas:")
+for esc in pruebas.index[pruebas.all(axis=1)]:
+    print(f"  {esc}: p_Holm = {dm.loc[esc, 'p_holm_macro_fam']:.2e} | SPA p = {sp.loc[esc, 'p_spa_ASHR_stud_pr_cons']:.3f} | MCS: {'único' if unico[esc] else 'dentro'}")
+print(f"Totales sobre 28: DM-HLN {int(pruebas['DM-HLN + Holm'].sum())} | SPA {int(pruebas['SPA'].sum())} | MCS {int(pruebas['MCS'].sum())} (único en {int(unico.sum())})")
+"""))
+
+    cells.append(md("""
+## 6. Síntesis de conclusiones verificables
 
 1. **Correspondencia métrica–inferencia:** Con `z_t^macro` y bootstrap sincronizado por bloques temporales, todas las pruebas contrastan el mismo estimando `MAE_macro` que el ranking principal.
 2. **Evidencia confirmatoria vs. exploratoria:** La ventaja que se mantiene tras Holm se concentra en **ET + Clima** (`5/28` escenarios sobre `MAE_macro`, todos con $T_{\\mathrm{eff}} \\ge 30.82$), mientras que en **Intraplanta** y especialmente en **`DirectoSinClima_intraplanta`** SM-CFHR pierde competitividad frente a `k-NN` y `BayesianRidge`.
 3. **Transparencia de escala:** Al evaluar en `MAE_CF_macro` adimensional, el desempeño relativo se modera (`16/28` victorias, rango medio `4.00/23`), confirmando que parte de la ventaja en `kWh` proviene del peso de las centrales de mayor capacidad en la cohorte.
+4. **Superioridad demostrada solo en ET + clima:** los `5` escenarios espaciotemporales con clima (`D1` y `RecGEFSv12` a `7`, `14`, `21` y `28` días) superan a la vez DM-HLN + Holm, SPA y MCS. En los otros `23` no hay superioridad demostrada: SPA detecta una referencia mejor en `4` (`D1_intraplanta_cinco_variables`, `DirectoSinClima_espaciotemporal_7d`, `DirectoSinClima_intraplanta_14d`, `RecGEFSv12_intraplanta_28d`) y SM-CFHR queda fuera del MCS en `D1_intraplanta_cinco_variables`.
 """))
 
     nb = nbf.v4.new_notebook()
