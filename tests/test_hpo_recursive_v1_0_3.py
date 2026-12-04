@@ -313,3 +313,34 @@ def test_kl_sqlite_resume_and_legacy_v1_0_2_rejection(tmp_path: Path) -> None:
     assert artifact_cache_valid(m_dir, src_hash, variante="fixed") is True
     assert artifact_cache_valid(m_dir, src_hash, variante="hpo", expected_hpo_proto_hash=h_hash) is False
     assert artifact_cache_valid(m_dir, src_hash, variante="ambos", expected_hpo_proto_hash=h_hash) is False
+
+
+# G. Invariance to future installed capacity: SM-CFHR normalizes with the capacity known at the origin
+def test_g_future_capacity_perturbation_invariance() -> None:
+    panel, raw_plants, wx_store = _make_synthetic_panel(n_days=100, n_plants=2, weather_on=True)
+    origin = pd.Timestamp("2025-03-10")
+    train = panel[panel["date"] <= origin].copy()
+    val_clean = panel[(panel["date"] > origin) & (panel["date"] <= origin + pd.Timedelta(days=7))].copy()
+
+    # Capacity of any day after the origin is unknown at forecast time: inflate it by 50 %.
+    val_corrupt = val_clean.copy()
+    for col in ("cap_MW_eval", "cap_MW"):
+        if col in val_corrupt.columns:
+            val_corrupt[col] = val_corrupt[col] * 1.5
+    if "cap_MW_D" in val_corrupt.columns:  # step 1 uses the origin-day capacity, which is known
+        future_d = val_corrupt["date"] - pd.Timedelta(days=1) > origin
+        val_corrupt.loc[future_d, "cap_MW_D"] = val_corrupt.loc[future_d, "cap_MW_D"] * 1.5
+    raw_corrupt = {}
+    for k, v in raw_plants.items():
+        vc = dict(v)
+        cap = np.asarray(vc["cap_MW"], dtype=float).copy()
+        n_hist = (origin - vc["min_date"]).days + 1
+        cap[n_hist:] = cap[n_hist:] * 1.5
+        vc["cap_MW"] = cap
+        raw_corrupt[k] = vc
+
+    kwargs = dict(task="intraplanta", horizon_days=7, weather_on=True, delta=1.35, alpha_lin=0.01,
+                  alpha_meteo=0.10, mode_eval="recursive", weather_store=wx_store)
+    _, p_clean, _, _ = _fit_and_predict_fold(train, val_clean, raw_plants=raw_plants, **kwargs)
+    _, p_corrupt, _, _ = _fit_and_predict_fold(train, val_corrupt, raw_plants=raw_corrupt, **kwargs)
+    np.testing.assert_allclose(p_clean, p_corrupt, atol=1e-12)
