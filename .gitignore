@@ -46,3 +46,6 @@ docs/paper_sm_cfhr_revision/*.bbl
 docs/paper_sm_cfhr_revision/*.blg
 docs/paper_sm_cfhr_revision/*.log
 docs/paper_sm_cfhr_revision/*.out
+
+# Material personal de estudio para sustentacion
+docs/estudio_sustentacion/
