@@ -1,8 +1,8 @@
-# Manuscrito Científico SM-CFHR (`docs/paper_sm_cfhr/`)
+# Manuscrito científico SM-CFHR (`docs/paper_sm_cfhr/`)
 
 Fuentes LaTeX, figuras vectoriales PDF y tablas del manuscrito principal (`main.tex` $\to$ `main.pdf`, 26 páginas) y del material suplementario (`suplemento.tex` $\to$ `suplemento.pdf`, 11 páginas).
 
-## Compilación reproducible (requiere `pdflatex` y `bibtex`, p. ej. TeX Live 2026)
+## Compilación (requiere `pdflatex` y `bibtex`, p. ej. TeX Live 2026)
 
 ### Manuscrito principal
 ```bash
@@ -26,11 +26,11 @@ pdflatex -interaction=nonstopmode suplemento.tex
 latexmk -pdf -interaction=nonstopmode suplemento.tex
 ```
 
-## Trazabilidad de fuentes auxiliares en `appendices/`
-- `appendices/B_escenarios_benchmarks.tex`: **compilado** activamente mediante `\input` dentro de `suplemento.tex` (Tablas S2–S5).
-- `appendices/A_demostraciones.tex` y `appendices/C_verificacion_lean4.tex`: **borradores históricos no compilados** (su contenido actualizado se encuentra integrado directamente en las Secciones S1 y S2 de `suplemento.tex`).
+## Archivos de `appendices/`
+- `appendices/B_escenarios_benchmarks.tex`: se compila con `\input` dentro de `suplemento.tex` (Tablas S2–S5).
+- `appendices/A_demostraciones.tex` y `appendices/C_verificacion_lean4.tex`: borradores históricos que no se compilan; su contenido vigente está en las secciones S1 y S2 de `suplemento.tex`.
 
-## Regeneración de figuras desde OOF congelado (sin reentrenar)
+## Regenerar las figuras desde el OOF congelado (sin reentrenar)
 ```bash
 python docs/paper_sm_cfhr/scripts/generate_oof_figures.py
 ```
