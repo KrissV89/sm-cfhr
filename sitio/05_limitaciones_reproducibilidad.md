@@ -7,7 +7,8 @@
 - **Reutilización adaptativa del panel y selección retrospectiva:** se reutilizó el panel histórico de enero de 2024 a octubre de 2026 sin validación prospectiva independiente; la inferencia posterior (`v2.0.0`) y la selección *ex post* de `Mejor_Bib` son retrospectivas.
 - **Limitaciones de extrapolación en `ET`:** la central evaluada aporta su historial causal previo al origen (`cf30`, `cf7`, `cf1`), por lo que `ET` no equivale a predicción *zero-shot*.
 - **Restricciones del estimador y cobertura:** la pérdida de Huber no protege frente a puntos de apalancamiento en las covariables, y los intervalos conformes temporales subcubren bajo deriva entre bloques ($83{,}24\%$ para un nominal de $90\%$).
-- **Alcance de las conclusiones:** los resultados no respaldan superioridad algorítmica general; en `DirectoSinClima_IP` el modelo pierde hasta $+24{,}24\%$ frente a referencias locales.
+- **Alcance de las conclusiones:** la superioridad se demuestra solo en los 5 escenarios espaciotemporales con clima; en los otros 23 no hay superioridad demostrada, y en 10 el error es mayor que el de la mejor referencia (hasta $+24{,}24\%$ frente a k-NN en `DirectoSinClima_intraplanta_28d`). Detalle en [Dónde es superior y dónde no](intro.md).
+- **Capacidad instalada fija dentro del horizonte:** la normalización usa la capacidad conocida en el origen y la mantiene en todo el horizonte, para no usar información futura (una prueba comprueba que inflar la capacidad posterior al origen no cambia las predicciones). Después de una ampliación, el modelo reconvierte con la capacidad anterior y tiende a subestimar la energía; 6 de las 17 plantas cambian de capacidad en el periodo.
 
 ## Reproducibilidad
 
